@@ -10,7 +10,7 @@ describe("searchPaintings", () => {
 
   it("finds every Monet by artist", () => {
     const found = searchPaintings("monet");
-    expect(found).toHaveLength(5);
+    expect(found).toHaveLength(6);
     expect(found.every((p) => p.artist === "Claude Monet")).toBe(true);
   });
 
@@ -31,6 +31,6 @@ describe("searchPaintings", () => {
   it("ignores accents and never mutates the source list", () => {
     expect(searchPaintings("moulin de la galette").map((p) => p.title)).toEqual(["Bal du moulin de la Galette"]);
     expect(searchPaintings("renoir")).toHaveLength(2);
-    expect(paintings).toHaveLength(10);
+    expect(paintings).toHaveLength(21);
   });
 });

@@ -8,6 +8,17 @@ import painting6 from "../assets/paintings/moulin-galette-1920.webp.asset.json";
 import painting7 from "../assets/paintings/paris-rainy-day-1920.webp.asset.json";
 import painting8 from "../assets/paintings/boulevard-montmartre-1920.webp.asset.json";
 import painting9 from "../assets/paintings/the-cradle-1920.webp.asset.json";
+import painting10 from "../assets/paintings/starry-night-1920.webp.asset.json";
+import painting11 from "../assets/paintings/wheatfield-cypresses-1920.webp.asset.json";
+import painting12 from "../assets/paintings/fighting-temeraire-1920.webp.asset.json";
+import painting13 from "../assets/paintings/rain-steam-speed-1920.webp.asset.json";
+import painting14 from "../assets/paintings/wanderer-fog-1920.webp.asset.json";
+import painting15 from "../assets/paintings/moonrise-sea-1920.webp.asset.json";
+import painting16 from "../assets/paintings/hay-wain-1920.webp.asset.json";
+import painting17 from "../assets/paintings/among-sierra-1920.webp.asset.json";
+import painting18 from "../assets/paintings/great-wave-1920.webp.asset.json";
+import painting19 from "../assets/paintings/ohashi-shower-1920.webp.asset.json";
+import painting20 from "../assets/paintings/haystacks-1920.webp.asset.json";
 
 export type Painting = {
   title: string;
@@ -30,6 +41,17 @@ export const paintings: Painting[] = [
   { title: "Paris Street; Rainy Day", artist: "Gustave Caillebotte", year: "1877", file: "Gustave_Caillebotte_-_Paris_Street%3B_Rainy_Day_-_Google_Art_Project.jpg", url: painting7.url },
   { title: "Boulevard Montmartre", artist: "Camille Pissarro", year: "1897", file: "Camille_Pissarro_-_Boulevard_Montmartre_-_Eremitage.jpg", url: painting8.url },
   { title: "The Cradle", artist: "Berthe Morisot", year: "1872", file: "Berthe_Morisot_-_The_Cradle_-_Google_Art_Project.jpg", url: painting9.url },
+  { title: "The Starry Night", artist: "Vincent van Gogh", year: "1889", file: "starry-night", url: painting10.url },
+  { title: "Wheat Field with Cypresses", artist: "Vincent van Gogh", year: "1889", file: "wheatfield-cypresses", url: painting11.url },
+  { title: "The Fighting Temeraire", artist: "J. M. W. Turner", year: "1839", file: "fighting-temeraire", url: painting12.url },
+  { title: "Rain, Steam and Speed", artist: "J. M. W. Turner", year: "1844", file: "rain-steam-speed", url: painting13.url },
+  { title: "Wanderer above the Sea of Fog", artist: "Caspar David Friedrich", year: "1818", file: "wanderer-fog", url: painting14.url },
+  { title: "Moonrise over the Sea", artist: "Caspar David Friedrich", year: "1822", file: "moonrise-sea", url: painting15.url },
+  { title: "The Hay Wain", artist: "John Constable", year: "1821", file: "hay-wain", url: painting16.url },
+  { title: "Among the Sierra Nevada, California", artist: "Albert Bierstadt", year: "1868", file: "among-sierra", url: painting17.url },
+  { title: "The Great Wave off Kanagawa", artist: "Katsushika Hokusai", year: "1831", file: "great-wave", url: painting18.url },
+  { title: "Sudden Shower over Shin-Ōhashi Bridge", artist: "Utagawa Hiroshige", year: "1857", file: "ohashi-shower", url: painting19.url },
+  { title: "Haystacks, End of Summer", artist: "Claude Monet", year: "1891", file: "haystacks", url: painting20.url },
 ];
 
 /** Picks a random index that differs from `last` (when there is more than one choice). */
