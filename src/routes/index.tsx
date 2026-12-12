@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { Pause, Play, Quote, Image as ImageIcon } from "lucide-react";
 import { BackgroundPainting } from "../components/BackgroundPainting";
 import { GlassCard } from "../components/GlassCard";
+import { PaintingSearch } from "../components/PaintingSearch";
 import { Clock } from "../components/Clock";
 import { quotes, type Painting } from "../data/paintings";
 import { selectInitialPainting, scheduleNextPainting } from "../lib/painting-loading";
@@ -36,12 +37,20 @@ function Index() {
     return undefined;
   }, [painting]);
 
+  const showPainting = (next: Painting) => {
+    setCached(false);
+    setPainting(next);
+  };
+
   return (
     <main className="relative flex min-h-dvh w-full items-center justify-center overflow-x-hidden px-4 py-16 font-sans">
       <BackgroundPainting painting={painting} cached={cached} />
       <h1 className="sr-only">Impressionist Glass</h1>
       <GlassCard>
         <Clock />
+        <div className="mt-8">
+          <PaintingSearch onSelect={showPainting} />
+        </div>
         <div className="mt-10 grid gap-4 sm:grid-cols-2">
           <QuoteWidget />
           <div className="min-w-0 text-glass-foreground text-shadow-glass">

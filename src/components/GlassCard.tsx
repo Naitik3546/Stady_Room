@@ -52,12 +52,12 @@ export function GlassCard({ children }: { children: ReactNode }) {
   }, [svgGlass]);
 
   return (
-    <section aria-label="Dashboard" className="relative w-full max-w-[720px] rounded-[40px] shadow-glass-drop">
+    <section aria-label="Dashboard" className="relative w-full max-w-[880px] rounded-[40px] shadow-glass-drop">
       <PrismFilters ref={refs} />
       {/* Border ring: masked to the frame only, center stays clear */}
       <div aria-hidden="true" className={`glass-ring ${svgGlass ? "glass-ring-prism" : "glass-ring-frost"}`} />
       <div aria-hidden="true" className="glass-rim" />
-      <div className="relative px-8 py-12 sm:px-14 sm:py-16">{children}</div>
+      <div className="relative px-8 py-14 sm:px-16 sm:py-20">{children}</div>
     </section>
   );
 }

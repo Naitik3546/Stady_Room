@@ -34,3 +34,4 @@ use the editor.
 - Random/time/localStorage values are set in useEffect, never at render, to avoid SSR hydration mismatches.
 - Painting cache selection and idle background preloading live in src/lib/painting-loading.ts; consume only a recognized cached URL and persist the next URL after download and decode so refresh never waits on network selection.
 - The prism glass uses backdrop-filter: url(#prism-glass) only in Chromium; other browsers get the frosted blur fallback class.
+- Painting search matching lives in src/lib/painting-search.ts as a pure, tested function; the search bar UI is src/components/PaintingSearch.tsx and only reports the chosen painting upward.
