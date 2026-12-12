@@ -1,0 +1,63 @@
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { PrismFilters, type PrismRefs } from "./PrismFilters";
+
+const BASE = { r: 46, g: 40, b: 34 };
+
+export function GlassCard({ children }: { children: ReactNode }) {
+  const refs = useRef<PrismRefs | null>(null);
+  const [svgGlass, setSvgGlass] = useState(false);
+
+  useEffect(() => {
+    // Only Chromium renders url() inside backdrop-filter.
+    const ua = navigator.userAgent;
+    const chromium = /Chrome|Chromium|Edg\//.test(ua) && !/Firefox|FxiOS|CriOS.*Safari\/6/.test(ua);
+    setSvgGlass(chromium && CSS.supports("backdrop-filter", "url(#prism-glass)"));
+  }, []);
+
+  useEffect(() => {
+    if (!svgGlass) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) return;
+    let raf = 0;
+    let last = 0;
+    let target = 0;
+    let current = 0;
+    const onMove = (e: PointerEvent) => {
+      const dx = e.clientX / window.innerWidth - 0.5;
+      const dy = e.clientY / window.innerHeight - 0.5;
+      target = Math.min(1, Math.hypot(dx, dy) * 2);
+    };
+    const tick = (t: number) => {
+      raf = requestAnimationFrame(tick);
+      if (t - last < 33) return; // ~30fps throttle
+      last = t;
+      current += (target - current) * 0.08;
+      const r = refs.current;
+      if (!r) return;
+      const s = t / 1000;
+      const fx = 0.008 + Math.sin(s * 0.25) * 0.002;
+      const fy = 0.012 + Math.cos(s * 0.2) * 0.002;
+      r.turb?.setAttribute("baseFrequency", `${fx.toFixed(5)} ${fy.toFixed(5)}`);
+      const k = 1 + current * 0.35;
+      r.r?.setAttribute("scale", String(BASE.r * k));
+      r.g?.setAttribute("scale", String(BASE.g * k));
+      r.b?.setAttribute("scale", String(BASE.b * k));
+    };
+    window.addEventListener("pointermove", onMove, { passive: true });
+    raf = requestAnimationFrame(tick);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("pointermove", onMove);
+    };
+  }, [svgGlass]);
+
+  return (
+    <section aria-label="Dashboard" className="relative w-full max-w-[720px] rounded-[40px] shadow-glass-drop">
+      <PrismFilters ref={refs} />
+      {/* Border ring: masked to the frame only, center stays clear */}
+      <div aria-hidden="true" className={`glass-ring ${svgGlass ? "glass-ring-prism" : "glass-ring-frost"}`} />
+      <div aria-hidden="true" className="glass-rim" />
+      <div className="relative px-8 py-12 sm:px-14 sm:py-16">{children}</div>
+    </section>
+  );
+}

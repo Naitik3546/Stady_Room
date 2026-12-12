@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Painting list and quotes live in src/data/paintings.ts; images hotlink Wikimedia Special:FilePath with ?width=2000 so nothing is bundled.
+- Random/time/localStorage values are set in useEffect, never at render, to avoid SSR hydration mismatches.
+- The prism glass uses backdrop-filter: url(#prism-glass) only in Chromium; other browsers get the frosted blur fallback class.

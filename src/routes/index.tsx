@@ -1,23 +1,102 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import { Pause, Play, Quote, Image as ImageIcon } from "lucide-react";
+import { BackgroundPainting } from "../components/BackgroundPainting";
+import { GlassCard } from "../components/GlassCard";
+import { Clock } from "../components/Clock";
+import { paintings, pickNext, quotes, type Painting } from "../data/paintings";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Impressionist Glass — a clock framed in liquid glass" },
+      { name: "description", content: "A minimalist clock dashboard over a random Impressionist masterpiece, framed in prismatic liquid glass." },
+      { property: "og:title", content: "Impressionist Glass" },
+      { property: "og:description", content: "A minimalist clock over Impressionist masterpieces, framed in prismatic liquid glass." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
+const KEY = "ig-last-painting";
+
 function Index() {
+  const [painting, setPainting] = useState<Painting | null>(null);
+
+  useEffect(() => {
+    let last: number | null = null;
+    try {
+      const v = localStorage.getItem(KEY);
+      if (v !== null) last = Number(v);
+    } catch {}
+    const i = pickNext(paintings.length, last);
+    try {
+      localStorage.setItem(KEY, String(i));
+    } catch {}
+    setPainting(paintings[i] ?? null);
+  }, []);
+
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <main className="relative flex min-h-dvh w-full items-center justify-center overflow-x-hidden px-4 py-16 font-sans">
+      <BackgroundPainting painting={painting} />
+      <h1 className="sr-only">Impressionist Glass</h1>
+      <GlassCard>
+        <Clock />
+        <div className="mt-10 grid gap-4 sm:grid-cols-2">
+          <QuoteWidget />
+          <div className="min-w-0 text-glass-foreground text-shadow-glass">
+            <p className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] opacity-90">
+              <ImageIcon className="size-4 shrink-0" aria-hidden="true" /> Today's painting
+            </p>
+            <p className="mt-2 font-display text-xl italic leading-snug">{painting?.title ?? "\u00a0"}</p>
+            <p className="text-sm opacity-90">{painting ? `${painting.artist}, ${painting.year}` : "\u00a0"}</p>
+          </div>
+        </div>
+      </GlassCard>
+      {painting && (
+        <p className="fixed bottom-3 left-4 max-w-[80vw] text-xs text-glass-foreground text-shadow-glass">
+          {painting.artist} · <span className="italic">{painting.title}</span> · {painting.year}
+        </p>
+      )}
+    </main>
+  );
+}
+
+function QuoteWidget() {
+  const [i, setI] = useState(0);
+  const [playing, setPlaying] = useState(false);
+
+  useEffect(() => {
+    setPlaying(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }, []);
+  useEffect(() => {
+    if (!playing) return;
+    const id = setInterval(() => setI((n) => (n + 1) % quotes.length), 12000);
+    return () => clearInterval(id);
+  }, [playing]);
+
+  const q = quotes[i] ?? quotes[0];
+  return (
+    <figure className="min-w-0 text-glass-foreground text-shadow-glass">
+      <div className="flex items-center justify-between gap-2">
+        <p className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] opacity-90">
+          <Quote className="size-4 shrink-0" aria-hidden="true" /> On art
+        </p>
+        <button
+          type="button"
+          onClick={() => setPlaying((p) => !p)}
+          aria-label={playing ? "Pause quote rotation" : "Play quote rotation"}
+          className="-my-3 inline-flex size-11 shrink-0 items-center justify-center rounded-full outline-hidden transition-colors hover:bg-glass-foreground/15 focus-visible:ring-2 focus-visible:ring-glass-foreground"
+        >
+          {playing ? <Pause className="size-4" /> : <Play className="size-4" />}
+        </button>
+      </div>
+      <blockquote aria-live="polite" className="mt-1 font-display text-xl leading-snug">
+        “{q?.text}”
+      </blockquote>
+      <figcaption className="text-sm opacity-90">— {q?.by}</figcaption>
+    </figure>
   );
 }
