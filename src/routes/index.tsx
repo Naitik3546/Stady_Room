@@ -4,7 +4,8 @@ import { Pause, Play, Quote, Image as ImageIcon } from "lucide-react";
 import { BackgroundPainting } from "../components/BackgroundPainting";
 import { GlassCard } from "../components/GlassCard";
 import { Clock } from "../components/Clock";
-import { paintings, pickNext, quotes, type Painting } from "../data/paintings";
+import { quotes, type Painting } from "../data/paintings";
+import { selectInitialPainting, scheduleNextPainting } from "../lib/painting-loading";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -20,27 +21,24 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const KEY = "ig-last-painting";
-
 function Index() {
   const [painting, setPainting] = useState<Painting | null>(null);
+  const [cached, setCached] = useState(false);
 
   useEffect(() => {
-    let last: number | null = null;
-    try {
-      const v = localStorage.getItem(KEY);
-      if (v !== null) last = Number(v);
-    } catch {}
-    const i = pickNext(paintings.length, last);
-    try {
-      localStorage.setItem(KEY, String(i));
-    } catch {}
-    setPainting(paintings[i] ?? null);
+    const initial = selectInitialPainting();
+    setPainting(initial.painting);
+    setCached(initial.cached);
   }, []);
+
+  useEffect(() => {
+    if (painting) return scheduleNextPainting(painting);
+    return undefined;
+  }, [painting]);
 
   return (
     <main className="relative flex min-h-dvh w-full items-center justify-center overflow-x-hidden px-4 py-16 font-sans">
-      <BackgroundPainting painting={painting} />
+      <BackgroundPainting painting={painting} cached={cached} />
       <h1 className="sr-only">Impressionist Glass</h1>
       <GlassCard>
         <Clock />

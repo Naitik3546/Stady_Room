@@ -151,6 +151,7 @@
 
   body {
     background-color: var(--color-background);
+    background-image: var(--gradient-fallback);
     color: var(--color-foreground);
   }
 }
@@ -165,7 +166,7 @@
 :root {
   --glass-foreground: oklch(0.99 0.005 90);
   --glass-shadow-ink: oklch(0.12 0.02 260 / 0.75);
-  --gradient-fallback: linear-gradient(160deg, oklch(0.22 0.04 260), oklch(0.14 0.03 290));
+  --gradient-fallback: linear-gradient(145deg, oklch(0.19 0.035 45) 0%, oklch(0.3 0.075 38) 32%, oklch(0.38 0.065 85) 60%, oklch(0.25 0.045 250) 82%, oklch(0.17 0.025 45) 100%);
   --gradient-vignette: radial-gradient(ellipse at center, transparent 40%, oklch(0.1 0.02 260 / 0.45) 100%);
   --glass-ring-width: 32px;
 }

@@ -30,6 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
-- Painting list and quotes live in src/data/paintings.ts; images hotlink Wikimedia Special:FilePath with ?width=2000 so nothing is bundled.
+- Painting list and quotes live in src/data/paintings.ts; images use CDN asset pointers for compressed 1920px-wide copies of the Wikimedia originals to avoid oversized downloads and redirects.
 - Random/time/localStorage values are set in useEffect, never at render, to avoid SSR hydration mismatches.
+- Painting cache selection and idle background preloading live in src/lib/painting-loading.ts; consume only a recognized cached URL and persist the next URL after download and decode so refresh never waits on network selection.
 - The prism glass uses backdrop-filter: url(#prism-glass) only in Chromium; other browsers get the frosted blur fallback class.
