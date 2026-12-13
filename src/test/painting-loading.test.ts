@@ -84,9 +84,9 @@ describe("painting refresh cache", () => {
 });
 
 describe("sized painting assets", () => {
-  it("provides all 21 paintings as 1920px WebP images below 300 KB", () => {
+  it("provides all 21 original paintings as 1920px WebP images below 300 KB", () => {
     const pointers = import.meta.glob<{ size: number; content_type: string; original_filename: string }>("../assets/paintings/*.asset.json", { eager: true, import: "default" });
-    expect(paintings).toHaveLength(21);
+    expect(paintings).toHaveLength(29);
     expect(Object.values(pointers)).toHaveLength(21);
     for (const pointer of Object.values(pointers)) {
       expect(pointer.size).toBeLessThan(300000);

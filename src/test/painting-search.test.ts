@@ -31,6 +31,6 @@ describe("searchPaintings", () => {
   it("ignores accents and never mutates the source list", () => {
     expect(searchPaintings("moulin de la galette").map((p) => p.title)).toEqual(["Bal du moulin de la Galette"]);
     expect(searchPaintings("renoir")).toHaveLength(2);
-    expect(paintings).toHaveLength(21);
+    expect(paintings).toHaveLength(29);
   });
 });

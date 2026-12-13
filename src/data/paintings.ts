@@ -19,6 +19,14 @@ import painting17 from "../assets/paintings/among-sierra-1920.webp.asset.json";
 import painting18 from "../assets/paintings/great-wave-1920.webp.asset.json";
 import painting19 from "../assets/paintings/ohashi-shower-1920.webp.asset.json";
 import painting20 from "../assets/paintings/haystacks-1920.webp.asset.json";
+import shadowCover from "../assets/novels/shadow-slave-lord-of-shadows.webp.asset.json";
+import shadowForgottenShore from "../assets/novels/shadow-slave-forgotten-shore.webp.asset.json";
+import shadowSunny from "../assets/novels/shadow-slave-sunny.webp.asset.json";
+import mysteriesCover from "../assets/novels/lord-of-the-mysteries-apotheosis.webp.asset.json";
+import mysteriesFool from "../assets/novels/lord-of-the-mysteries-fool.webp.asset.json";
+import vagabondCover from "../assets/novels/vagabond-coast.webp.asset.json";
+import vagabondCliff from "../assets/novels/vagabond-cliff.webp.asset.json";
+import climberCover from "../assets/novels/the-climber-night.webp.asset.json";
 
 export type Painting = {
   title: string;
@@ -31,6 +39,14 @@ export type Painting = {
 export const paintingUrl = (p: Painting) => p.url;
 
 export const paintings: Painting[] = [
+  { title: "Lord of Shadows", artist: "Shadow Slave", year: "Cover artwork", file: "shadow-slave-lord-of-shadows", url: shadowCover.url },
+  { title: "Forgotten Shore", artist: "Shadow Slave", year: "Artwork", file: "shadow-slave-forgotten-shore", url: shadowForgottenShore.url },
+  { title: "Sunny", artist: "Shadow Slave", year: "Character artwork", file: "shadow-slave-sunny", url: shadowSunny.url },
+  { title: "Apotheosis", artist: "Lord of the Mysteries", year: "Cover artwork", file: "lord-of-the-mysteries-apotheosis", url: mysteriesCover.url },
+  { title: "The Fool", artist: "Lord of the Mysteries", year: "Artwork", file: "lord-of-the-mysteries-fool", url: mysteriesFool.url },
+  { title: "Vagabond", artist: "Takehiko Inoue", year: "Artwork", file: "vagabond-coast", url: vagabondCover.url },
+  { title: "Musashi by the Cliff", artist: "Vagabond", year: "Artwork", file: "vagabond-cliff", url: vagabondCliff.url },
+  { title: "The Climber", artist: "Shinichi Sakamoto", year: "Cover artwork", file: "the-climber-night", url: climberCover.url },
   { title: "Impression, Sunrise", artist: "Claude Monet", year: "1872", file: "Monet_-_Impression,_Sunrise.jpg", url: painting0.url },
   { title: "Water Lilies", artist: "Claude Monet", year: "1906", file: "Claude_Monet_-_Water_Lilies_-_1906,_Ryerson.jpg", url: painting1.url },
   { title: "Woman with a Parasol", artist: "Claude Monet", year: "1875", file: "Claude_Monet_-_Woman_with_a_Parasol_-_Madame_Monet_and_Her_Son_-_Google_Art_Project.jpg", url: painting2.url },
