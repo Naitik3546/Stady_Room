@@ -6,9 +6,9 @@ import { novels } from "../data/novels";
 export const Route = createFileRoute("/novels/")({
   head: () => ({ meta: [
     { title: "Novels & Manga — Impressionist Glass" },
-    { name: "description", content: "Explore the covers and worlds of Shadow Slave, Lord of the Mysteries, Berserk, Vinland Saga, and Vagabond." },
+    { name: "description", content: "Explore the covers and worlds of Shadow Slave, Lord of the Mysteries, Berserk, Vinland Saga, Vagabond, and The Climber." },
     { property: "og:title", content: "Novels & Manga — Impressionist Glass" },
-    { property: "og:description", content: "Five extraordinary stories, from dark fantasy to the way of the sword." },
+    { property: "og:description", content: "Six extraordinary stories, from dark fantasy to the way of the sword." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
   ] }),

@@ -48,6 +48,18 @@ function NovelPage() {
             {novel.themes.map((theme) => <li key={theme}>{theme}</li>)}
           </ul>
         </div>
+        {novel.gallery.length > 0 && (
+          <section className="mt-10 border-t border-library-border pt-7" aria-label="More artwork">
+            <h2 className="text-xs uppercase text-library-accent">More artwork</h2>
+            <ul className="mt-4 grid gap-4 sm:grid-cols-2">
+              {novel.gallery.map((src, i) => (
+                <li key={src}>
+                  <img src={src} alt={`${novel.title} artwork ${i + 1}`} loading="lazy" className="w-full rounded-sm border border-library-border object-cover" />
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
         <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-library-border pt-5">
           <Button asChild variant="ghost" className="min-h-11 px-0 text-library-muted hover:bg-transparent hover:text-library-foreground focus-visible:ring-library-accent">
             <a href={novel.source} target="_blank" rel="noreferrer">Cover source <ExternalLink aria-hidden="true" /></a>
