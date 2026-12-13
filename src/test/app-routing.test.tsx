@@ -14,4 +14,16 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
+
+  it("matches the novels gallery", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    expect(router.matchRoutes("/novels").at(-1)?.routeId).toBe("/novels/");
+  });
+
+  it.each(["shadow-slave", "lord-of-the-mysteries", "berserk", "vinland-saga", "vagabond"])("matches the %s image page", (slug) => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    const match = router.matchRoutes(`/novels/${slug}`).at(-1);
+    expect(match?.routeId).toBe("/novels/$slug");
+    expect(match?.params).toMatchObject({ slug });
+  });
 });

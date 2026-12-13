@@ -1,6 +1,7 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { Pause, Play, Quote, Image as ImageIcon } from "lucide-react";
+import { Pause, Play, Quote, BookOpen, Image as ImageIcon } from "lucide-react";
+import { Button } from "../components/ui/button";
 import { BackgroundPainting } from "../components/BackgroundPainting";
 import { GlassCard } from "../components/GlassCard";
 import { PaintingSearch } from "../components/PaintingSearch";
@@ -62,6 +63,9 @@ function Index() {
           </div>
         </div>
       </GlassCard>
+      <Button asChild variant="ghost" className="fixed right-4 top-4 min-h-11 rounded-full border border-glass-foreground/40 bg-glass-panel/70 px-4 text-glass-foreground text-shadow-glass backdrop-blur-sm hover:bg-glass-panel hover:text-glass-foreground focus-visible:ring-glass-foreground">
+        <Link to="/novels"><BookOpen aria-hidden="true" /> Novels &amp; manga</Link>
+      </Button>
       {painting && (
         <p className="fixed bottom-3 left-4 max-w-[80vw] text-xs text-glass-foreground text-shadow-glass">
           {painting.artist} · <span className="italic">{painting.title}</span> · {painting.year}
