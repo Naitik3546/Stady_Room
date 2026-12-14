@@ -36,3 +36,4 @@ use the editor.
 - The prism glass uses backdrop-filter: url(#prism-glass) only in Chromium; other browsers get the frosted blur fallback class.
 - Painting search matching lives in src/lib/painting-search.ts as a pure, tested function; the search bar UI is src/components/PaintingSearch.tsx and only reports the chosen painting upward.
 - Story information and CDN cover pointers live in src/data/novels.ts; /novels/ and /novels/$slug consume that shared catalog so artwork and navigation stay consistent.
+- The / route renders src/components/StudyRoom.tsx, which owns the single painting state shared by the fluted-glass landing and the glass dashboard; only button clicks switch states so the painting never re-picks.
