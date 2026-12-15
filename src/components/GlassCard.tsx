@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { PrismFilters, type PrismRefs } from "./PrismFilters";
 
-const BASE = { r: 46, g: 42, b: 38 };
+const BASE = { r: 46, g: 40, b: 34 };
 
 export function GlassCard({ children }: { children: ReactNode }) {
   const refs = useRef<PrismRefs | null>(null);
@@ -11,7 +11,7 @@ export function GlassCard({ children }: { children: ReactNode }) {
     // Only Chromium renders url() inside backdrop-filter.
     const ua = navigator.userAgent;
     const chromium = /Chrome|Chromium|Edg\//.test(ua) && !/Firefox|FxiOS|CriOS.*Safari\/6/.test(ua);
-    setSvgGlass(chromium && CSS.supports("backdrop-filter", "url(#prism-warp)"));
+    setSvgGlass(chromium && CSS.supports("backdrop-filter", "url(#prism-glass)"));
   }, []);
 
   useEffect(() => {
@@ -35,10 +35,10 @@ export function GlassCard({ children }: { children: ReactNode }) {
       const r = refs.current;
       if (!r) return;
       const s = t / 1000;
-      const fx = 0.006 + Math.sin(s * 0.25) * 0.001;
-      const fy = 0.009 + Math.cos(s * 0.2) * 0.001;
+      const fx = 0.008 + Math.sin(s * 0.25) * 0.002;
+      const fy = 0.012 + Math.cos(s * 0.2) * 0.002;
       r.turb?.setAttribute("baseFrequency", `${fx.toFixed(5)} ${fy.toFixed(5)}`);
-      const k = 1 + current * 0.08;
+      const k = 1 + current * 0.35;
       r.r?.setAttribute("scale", String(BASE.r * k));
       r.g?.setAttribute("scale", String(BASE.g * k));
       r.b?.setAttribute("scale", String(BASE.b * k));
@@ -52,18 +52,12 @@ export function GlassCard({ children }: { children: ReactNode }) {
   }, [svgGlass]);
 
   return (
-    <section
-      aria-label="Dashboard"
-      className="relative w-full max-w-[min(100%,76rem)] rounded-[clamp(1.25rem,3vw,2.25rem)] shadow-glass-drop lg:h-full lg:min-h-0"
-    >
+    <section aria-label="Dashboard" className="relative w-full max-w-[880px] rounded-[40px] shadow-glass-drop">
       <PrismFilters ref={refs} />
       {/* Border ring: masked to the frame only, center stays clear */}
-      <div
-        aria-hidden="true"
-        className={`glass-ring ${svgGlass ? "glass-ring-prism" : "glass-ring-frost"}`}
-      />
+      <div aria-hidden="true" className={`glass-ring ${svgGlass ? "glass-ring-prism" : "glass-ring-frost"}`} />
       <div aria-hidden="true" className="glass-rim" />
-      <div className="relative lg:h-full lg:min-h-0">{children}</div>
+      <div className="relative px-8 py-14 sm:px-16 sm:py-20">{children}</div>
     </section>
   );
 }

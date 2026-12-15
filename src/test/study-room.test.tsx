@@ -7,12 +7,8 @@ const landing = () => screen.getByTestId("landing");
 
 async function setup() {
   render(<StudyRoom />);
-  await act(async () => {
-    await new Promise((r) => requestAnimationFrame(() => r(null)));
-  });
-  await act(async () => {
-    await vi.advanceTimersByTimeAsync(1800);
-  }); // let the glass sweep finish
+  await act(async () => { await new Promise((r) => requestAnimationFrame(() => r(null))); });
+  await act(async () => { await vi.advanceTimersByTimeAsync(1800); }); // let the glass sweep finish
 }
 
 describe("Study Room landing and dashboard", () => {
@@ -21,30 +17,19 @@ describe("Study Room landing and dashboard", () => {
     vi.spyOn(Math, "random").mockReturnValue(0.3);
     vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
   });
-  afterEach(() => {
-    vi.useRealTimers();
-  });
+  afterEach(() => { vi.useRealTimers(); });
 
   it("sweeps one full-width glass sheet in, settles on the left, then reveals the text", async () => {
     const original = window.matchMedia;
-    window.matchMedia = ((q: string) => ({
-      ...original(q),
-      matches: q.includes("min-width"),
-    })) as typeof window.matchMedia;
+    window.matchMedia = ((q: string) => ({ ...original(q), matches: q.includes("min-width") })) as typeof window.matchMedia;
     render(<StudyRoom />);
     expect(landing()).toHaveAttribute("data-phase", "off");
     expect(screen.queryByRole("heading", { name: "A quiet sanctuary for deep study." })).toBeNull();
-    await act(async () => {
-      await vi.advanceTimersByTimeAsync(1000);
-    });
+    await act(async () => { await vi.advanceTimersByTimeAsync(1000); });
     expect(landing()).toHaveAttribute("data-phase", "settled");
     expect(screen.queryByRole("heading", { name: "A quiet sanctuary for deep study." })).toBeNull();
-    await act(async () => {
-      await vi.advanceTimersByTimeAsync(800);
-    });
-    expect(
-      screen.getByRole("heading", { name: "A quiet sanctuary for deep study." }),
-    ).toBeInTheDocument();
+    await act(async () => { await vi.advanceTimersByTimeAsync(800); });
+    expect(screen.getByRole("heading", { name: "A quiet sanctuary for deep study." })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Start Studying" })).toBeInTheDocument();
     window.matchMedia = original;
   });
@@ -53,9 +38,7 @@ describe("Study Room landing and dashboard", () => {
     await setup();
     expect(landing()).toHaveAttribute("aria-hidden", "false");
     expect(dashboard()).toHaveAttribute("aria-hidden", "true");
-    expect(
-      screen.getByRole("heading", { name: "A quiet sanctuary for deep study." }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "A quiet sanctuary for deep study." })).toBeInTheDocument();
   });
 
   it("enters the dashboard on Start Studying and returns with Overview", async () => {
@@ -66,24 +49,6 @@ describe("Study Room landing and dashboard", () => {
     fireEvent.click(screen.getByRole("button", { name: "Overview" }));
     expect(landing()).toHaveAttribute("aria-hidden", "false");
     expect(dashboard()).toHaveAttribute("aria-hidden", "true");
-  });
-
-  it("shows Aura quick actions and saves a note locally when signed out", async () => {
-    await setup();
-    fireEvent.click(screen.getByRole("button", { name: "Start Studying" }));
-    expect(screen.getByRole("navigation", { name: "Aura navigation" })).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: /Create Note/ }));
-    fireEvent.change(screen.getByPlaceholderText("Note title"), {
-      target: { value: "Reading list" },
-    });
-    fireEvent.change(screen.getByPlaceholderText("Write a quick note…"), {
-      target: { value: "Finish chapter three" },
-    });
-    fireEvent.click(screen.getByRole("button", { name: "Save note" }));
-    expect(screen.getAllByRole("status")[0]).toHaveTextContent("Note saved on this device.");
-    expect(JSON.parse(localStorage.getItem("study-room-notes") ?? "[]")).toEqual([
-      { title: "Reading list", body: "Finish chapter three" },
-    ]);
   });
 
   it("does not enter the dashboard on wheel, scroll or touch", async () => {

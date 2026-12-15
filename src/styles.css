@@ -216,79 +216,11 @@
 }
 
 .glass-ring-prism {
-  backdrop-filter: url(#prism-warp) saturate(1.4) brightness(1.05);
-  -webkit-backdrop-filter: url(#prism-warp) saturate(1.4) brightness(1.05);
+  backdrop-filter: url(#prism-glass) saturate(1.25) brightness(1.05);
 }
 
 .glass-ring-frost {
   backdrop-filter: blur(14px) saturate(1.4);
-}
-
-.aura-prism-panel {
-  border: 1.5px solid oklch(1 0 0 / 0.75);
-  background: oklch(1 0 0 / 0.04);
-  box-shadow:
-    0 28px 80px -24px oklch(0.08 0.02 260 / 0.48),
-    inset 0 2px 6px oklch(1 0 0 / 0.85),
-    inset 0 -3px 8px oklch(0.1 0.02 260 / 0.18),
-    inset 2px 0 14px oklch(0.84 0.11 205 / 0.14),
-    inset -2px 0 14px oklch(0.84 0.12 300 / 0.12),
-    inset 0 0 20px oklch(0.92 0.1 78 / 0.08);
-  backdrop-filter: blur(2px) saturate(1.04);
-  -webkit-backdrop-filter: blur(2px) saturate(1.04);
-}
-
-.prism-tile {
-  position: relative;
-  isolation: isolate;
-  border: 1px solid oklch(1 0 0 / 0.75);
-  border-radius: 22px;
-  background: oklch(1 0 0 / 0.04);
-  box-shadow:
-    0 12px 30px -20px oklch(0.08 0.02 260 / 0.5),
-    inset 0 2px 6px oklch(1 0 0 / 0.85),
-    inset 0 -3px 8px oklch(0.1 0.02 260 / 0.18),
-    inset 2px 0 12px oklch(0.84 0.11 205 / 0.12),
-    inset -2px 0 12px oklch(0.84 0.12 300 / 0.1);
-  backdrop-filter: blur(2px) saturate(1.03);
-  -webkit-backdrop-filter: blur(2px) saturate(1.03);
-}
-
-.prism-pill {
-  border-radius: 9999px;
-}
-
-.prism-tile::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  padding: 3px;
-  border-radius: inherit;
-  pointer-events: none;
-  background: conic-gradient(
-    from 135deg,
-    oklch(0.88 0.1 205 / 0.35),
-    oklch(0.8 0.13 245 / 0.3),
-    oklch(0.82 0.13 300 / 0.32),
-    oklch(0.89 0.11 55 / 0.32),
-    oklch(0.92 0.12 78 / 0.36),
-    oklch(0.84 0.14 28 / 0.3),
-    oklch(0.88 0.1 205 / 0.35)
-  );
-  -webkit-mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask:
-    linear-gradient(#000 0 0) content-box exclude,
-    linear-gradient(#000 0 0);
-  backdrop-filter: url(#prism-warp) saturate(1.4) brightness(1.08);
-  -webkit-backdrop-filter: url(#prism-warp) saturate(1.4) brightness(1.08);
-}
-
-.prism-tile:hover {
-  background: oklch(1 0 0 / 0.07);
 }
 
 /* Hide the browser's own clear button: the search bar has its own. */
@@ -305,18 +237,16 @@ input[type="search"]::-webkit-search-decoration {
   background: conic-gradient(
     from 210deg,
     oklch(0.8 0.15 20 / 0.5),
-    oklch(0.9 0.15 80 / 0.5),
+    oklch(0.9 0.15 90 / 0.5),
     oklch(0.85 0.15 150 / 0.5),
-    oklch(0.84 0.12 190 / 0.45),
     oklch(0.8 0.13 230 / 0.5),
-    oklch(0.82 0.14 320 / 0.48),
+    oklch(0.75 0.15 300 / 0.5),
     oklch(0.8 0.15 20 / 0.5)
   );
   mask:
     linear-gradient(#000 0 0) content-box exclude,
     linear-gradient(#000 0 0);
-  opacity: 0.82;
-  filter: drop-shadow(0 0 7px oklch(0.9 0.06 255 / 0.24));
+  opacity: 0.7;
 }
 
 .glass-rim::after {
@@ -325,10 +255,8 @@ input[type="search"]::-webkit-search-decoration {
   inset: calc(var(--glass-ring-width) - 1.5px);
   border-radius: calc(40px - var(--glass-ring-width));
   box-shadow:
-    0 0 0 1.5px oklch(1 0 0 / 0.75),
-    0 -1px 0 0 oklch(0.1 0.02 260 / 0.35),
-    1px -1px 8px oklch(0.88 0.11 55 / 0.28),
-    -1px 1px 9px oklch(0.84 0.11 235 / 0.25);
+    0 0 0 1px oklch(1 0 0 / 0.35),
+    0 -1px 0 0 oklch(0.1 0.02 260 / 0.35);
 }
 
 @media (max-width: 480px) {

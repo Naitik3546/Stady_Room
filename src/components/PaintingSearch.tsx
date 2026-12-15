@@ -50,11 +50,11 @@ export function PaintingSearch({ onSelect }: { onSelect: (painting: Painting) =>
   };
 
   return (
-    <div className="relative text-stone-950 [text-shadow:0_1px_2px_rgba(255,255,255,.82)]">
+    <div className="relative text-glass-foreground text-shadow-glass">
       <label htmlFor={`${listId}-input`} className="sr-only">
         Search paintings by title, artist, or year
       </label>
-      <div className="prism-tile prism-pill flex items-center gap-3 rounded-full px-4 py-1.5">
+      <div className="flex items-center gap-3 rounded-full border border-glass-foreground/25 bg-glass-foreground/10 px-4 py-1.5">
         <Search className="size-4 shrink-0 opacity-90" aria-hidden="true" />
         <input
           id={`${listId}-input`}
@@ -64,9 +64,7 @@ export function PaintingSearch({ onSelect }: { onSelect: (painting: Painting) =>
           aria-expanded={expanded}
           aria-controls={expanded ? listId : undefined}
           aria-autocomplete="list"
-          aria-activedescendant={
-            expanded && results[active] ? `${listId}-opt-${active}` : undefined
-          }
+          aria-activedescendant={expanded && results[active] ? `${listId}-opt-${active}` : undefined}
           value={query}
           onChange={(event) => {
             setQuery(event.target.value);
@@ -79,7 +77,7 @@ export function PaintingSearch({ onSelect }: { onSelect: (painting: Painting) =>
             if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setOpen(false);
           }}
           placeholder="Search paintings…"
-          className="min-h-11 w-full min-w-0 bg-transparent font-sans text-base text-stone-950 outline-none placeholder:text-stone-800"
+          className="min-h-11 w-full min-w-0 bg-transparent font-sans text-base outline-none placeholder:text-glass-foreground/70"
         />
         {query.length > 0 && (
           <button
@@ -102,7 +100,7 @@ export function PaintingSearch({ onSelect }: { onSelect: (painting: Painting) =>
           id={listId}
           role="listbox"
           aria-label="Painting results"
-          className="absolute left-0 right-0 top-[calc(100%+0.5rem)] z-20 max-h-[20rem] overflow-y-auto rounded-2xl border border-glass-foreground/20 bg-glass-panel p-1.5 text-glass-foreground text-shadow-glass backdrop-blur-md"
+          className="absolute left-0 right-0 top-[calc(100%+0.5rem)] z-20 max-h-[20rem] overflow-y-auto rounded-2xl border border-glass-foreground/20 bg-glass-panel p-1.5 backdrop-blur-md"
         >
           {results.map((painting, index) => (
             <li
@@ -129,7 +127,7 @@ export function PaintingSearch({ onSelect }: { onSelect: (painting: Painting) =>
       {noMatches && (
         <p
           role="status"
-          className="absolute left-0 right-0 top-[calc(100%+0.5rem)] z-20 rounded-2xl border border-glass-foreground/20 bg-glass-panel px-4 py-3 text-sm text-glass-foreground text-shadow-glass backdrop-blur-md"
+          className="absolute left-0 right-0 top-[calc(100%+0.5rem)] z-20 rounded-2xl border border-glass-foreground/20 bg-glass-panel px-4 py-3 text-sm backdrop-blur-md"
         >
           No painting matches “{query}”.
         </p>
