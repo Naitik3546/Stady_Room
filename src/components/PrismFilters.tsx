@@ -34,22 +34,29 @@ export const PrismFilters = forwardRef<PrismRefs>(function PrismFilters(_, ref) 
   return (
     <svg aria-hidden="true" width="0" height="0" className="absolute">
       <defs>
-        <filter id="prism-glass" x="-10%" y="-10%" width="120%" height="120%" colorInterpolationFilters="sRGB">
+        <filter
+          id="prism-glass"
+          x="-10%"
+          y="-10%"
+          width="120%"
+          height="120%"
+          colorInterpolationFilters="sRGB"
+        >
           <feTurbulence
             ref={(el) => {
               refs.turb = el;
               set();
             }}
             type="fractalNoise"
-            baseFrequency="0.008 0.012"
+            baseFrequency="0.009 0.013"
             numOctaves="2"
             seed="3"
             result="noise"
           />
-          <feGaussianBlur in="noise" stdDeviation="2" result="warp" />
-          {channel("r", 46, "1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0")}
-          {channel("g", 40, "0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0")}
-          {channel("b", 34, "0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0")}
+          <feGaussianBlur in="noise" stdDeviation="1.5" result="warp" />
+          {channel("r", 58, "1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0")}
+          {channel("g", 50, "0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0")}
+          {channel("b", 42, "0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0")}
           <feBlend in="cr" in2="cg" mode="screen" result="rg" />
           <feBlend in="rg" in2="cb" mode="screen" />
         </filter>
