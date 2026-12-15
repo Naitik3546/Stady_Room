@@ -205,9 +205,9 @@ export function StudyRoom() {
         data-testid="dashboard"
         aria-hidden={!entered}
         inert={!entered}
-        className={`study-dashboard absolute inset-0 overflow-y-auto transition-[opacity,transform] duration-[850ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${entered ? "scale-100 opacity-100" : "pointer-events-none scale-95 opacity-0"}`}
+        className={`study-dashboard absolute inset-0 h-dvh scroll-smooth overflow-x-hidden overflow-y-auto overscroll-contain transition-[opacity,transform] duration-[850ms] ease-[cubic-bezier(0.22,1,0.36,1)] lg:overflow-hidden ${entered ? "scale-100 opacity-100" : "pointer-events-none scale-95 opacity-0"}`}
       >
-        <div className="flex min-h-full items-center justify-center px-4 py-20">
+        <div className="flex min-h-full items-start justify-center px-[clamp(.75rem,3vw,2.5rem)] py-[clamp(1rem,3vh,2rem)] lg:h-full lg:min-h-0 lg:items-center lg:py-[clamp(.5rem,1.5vh,1rem)]">
           <h1 ref={dashHeading} tabIndex={-1} className="sr-only">
             Study dashboard
           </h1>
