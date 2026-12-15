@@ -282,7 +282,7 @@ export function DashboardExperience({
   const title = ["Lo-fi Rain Study", "Soft Rain", "Ocean Waves"][track % 3];
 
   return (
-    <div className="relative mx-auto w-full overflow-hidden rounded-[clamp(1.25rem,3vw,2rem)] border border-white/[0.65] bg-white/[0.08] text-stone-950 shadow-[0_1.75rem_5rem_rgba(20,18,16,.3),inset_0_1.5px_2px_rgba(255,255,255,.85),inset_-1px_-1px_0_rgba(255,255,255,.2),inset_0_0_3rem_rgba(255,255,255,.1)] backdrop-blur-[4px] backdrop-saturate-140 [text-shadow:0_1px_2px_rgba(255,255,255,.84),0_0_8px_rgba(255,255,255,.22)] before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:bg-[linear-gradient(135deg,rgba(255,255,255,.08),transparent_38%,rgba(255,255,255,.02))] before:content-[''] lg:flex lg:h-full lg:min-h-0 lg:flex-col">
+    <div className="aura-prism-panel relative mx-auto w-full overflow-hidden rounded-[clamp(1.25rem,3vw,2rem)] text-stone-950 [text-shadow:0_1px_2px_rgba(255,255,255,.84),0_0_8px_rgba(255,255,255,.22)] before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:bg-[linear-gradient(135deg,rgba(255,255,255,.08),transparent_38%,rgba(255,255,255,.02))] before:content-[''] lg:flex lg:h-full lg:min-h-0 lg:flex-col">
       <header className="relative z-[1] flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-white/40 px-[clamp(.875rem,2vw,2rem)] py-[clamp(.5rem,1.4vh,.875rem)]">
         <div className="flex items-center gap-2">
           <span
@@ -612,7 +612,7 @@ export function DashboardExperience({
       </div>
 
       <div className="relative z-[1] flex shrink-0 justify-center px-[clamp(.75rem,2vw,1.5rem)] pb-[max(clamp(.5rem,1.4vh,1rem),env(safe-area-inset-bottom))]">
-        <div className="prism-tile flex w-full max-w-[min(100%,26rem)] items-center gap-[clamp(.25rem,1vw,.75rem)] rounded-full px-[clamp(.5rem,1.3vw,.875rem)] py-2">
+        <div className="prism-tile prism-pill flex w-full max-w-[min(100%,26rem)] items-center gap-[clamp(.25rem,1vw,.75rem)] rounded-full px-[clamp(.5rem,1.3vw,.875rem)] py-2">
           <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-amber-100 to-rose-200">
             <Music2 className="size-5 text-stone-700" />
           </div>

@@ -35,7 +35,7 @@ export const PrismFilters = forwardRef<PrismRefs>(function PrismFilters(_, ref) 
     <svg aria-hidden="true" width="0" height="0" className="absolute">
       <defs>
         <filter
-          id="prism-glass"
+          id="prism-warp"
           x="-10%"
           y="-10%"
           width="120%"
@@ -48,15 +48,15 @@ export const PrismFilters = forwardRef<PrismRefs>(function PrismFilters(_, ref) 
               set();
             }}
             type="fractalNoise"
-            baseFrequency="0.009 0.013"
-            numOctaves="2"
+            baseFrequency="0.006 0.009"
+            numOctaves="1"
             seed="3"
             result="noise"
           />
-          <feGaussianBlur in="noise" stdDeviation="1.5" result="warp" />
-          {channel("r", 58, "1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0")}
-          {channel("g", 50, "0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0")}
-          {channel("b", 42, "0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0")}
+          <feGaussianBlur in="noise" stdDeviation="2.5" result="warp" />
+          {channel("r", 46, "1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0")}
+          {channel("g", 42, "0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0")}
+          {channel("b", 38, "0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0")}
           <feBlend in="cr" in2="cg" mode="screen" result="rg" />
           <feBlend in="rg" in2="cb" mode="screen" />
         </filter>

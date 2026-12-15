@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { PrismFilters, type PrismRefs } from "./PrismFilters";
 
-const BASE = { r: 58, g: 50, b: 42 };
+const BASE = { r: 46, g: 42, b: 38 };
 
 export function GlassCard({ children }: { children: ReactNode }) {
   const refs = useRef<PrismRefs | null>(null);
@@ -11,7 +11,7 @@ export function GlassCard({ children }: { children: ReactNode }) {
     // Only Chromium renders url() inside backdrop-filter.
     const ua = navigator.userAgent;
     const chromium = /Chrome|Chromium|Edg\//.test(ua) && !/Firefox|FxiOS|CriOS.*Safari\/6/.test(ua);
-    setSvgGlass(chromium && CSS.supports("backdrop-filter", "url(#prism-glass)"));
+    setSvgGlass(chromium && CSS.supports("backdrop-filter", "url(#prism-warp)"));
   }, []);
 
   useEffect(() => {
@@ -35,10 +35,10 @@ export function GlassCard({ children }: { children: ReactNode }) {
       const r = refs.current;
       if (!r) return;
       const s = t / 1000;
-      const fx = 0.009 + Math.sin(s * 0.25) * 0.002;
-      const fy = 0.013 + Math.cos(s * 0.2) * 0.002;
+      const fx = 0.006 + Math.sin(s * 0.25) * 0.001;
+      const fy = 0.009 + Math.cos(s * 0.2) * 0.001;
       r.turb?.setAttribute("baseFrequency", `${fx.toFixed(5)} ${fy.toFixed(5)}`);
-      const k = 1 + current * 0.35;
+      const k = 1 + current * 0.08;
       r.r?.setAttribute("scale", String(BASE.r * k));
       r.g?.setAttribute("scale", String(BASE.g * k));
       r.b?.setAttribute("scale", String(BASE.b * k));
