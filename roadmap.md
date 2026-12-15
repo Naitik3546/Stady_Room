@@ -7,3 +7,11 @@
 - [x] Add artwork and story information for the five requested titles.
 - [x] Add a gallery and individual pages, linked from the unchanged clock.
 - [x] Verify navigation, images, and phone layout.
+
+# STUDY ROOM dashboard, Phase 1
+- [ ] Backend: accounts (email + Google), tables with access rules, storage, live presence rules, artwork seed.
+- [ ] Dashboard layout: top bar with tabs, hero clock, quick actions, friends widget, music pill, settings.
+- [ ] Friends: search, request, accept, reject, remove, block, live presence.
+- [ ] Notes (local until signed in) and Workspace tab.
+- [ ] Music player with generated calm sounds, favourites, personal uploads.
+- [ ] Tests and browser check.
