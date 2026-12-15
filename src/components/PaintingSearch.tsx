@@ -54,7 +54,7 @@ export function PaintingSearch({ onSelect }: { onSelect: (painting: Painting) =>
       <label htmlFor={`${listId}-input`} className="sr-only">
         Search paintings by title, artist, or year
       </label>
-      <div className="flex items-center gap-3 rounded-full border border-white/45 bg-white/20 px-4 py-1.5 shadow-[inset_1px_1px_0_rgba(255,255,255,.55),inset_-1px_-1px_0_rgba(255,255,255,.12)] backdrop-blur-md">
+      <div className="flex items-center gap-3 rounded-full border border-white/[0.35] bg-white/[0.14] px-4 py-1.5 shadow-[inset_0_1px_1px_rgba(255,255,255,.65),inset_-1px_-1px_0_rgba(255,255,255,.12)] backdrop-blur-[8px]">
         <Search className="size-4 shrink-0 opacity-90" aria-hidden="true" />
         <input
           id={`${listId}-input`}

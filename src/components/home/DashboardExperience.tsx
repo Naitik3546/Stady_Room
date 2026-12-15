@@ -282,7 +282,7 @@ export function DashboardExperience({
   const title = ["Lo-fi Rain Study", "Soft Rain", "Ocean Waves"][track % 3];
 
   return (
-    <div className="relative mx-auto w-full overflow-hidden rounded-[clamp(1.25rem,3vw,2rem)] border border-white/40 bg-white/20 text-stone-950 shadow-[0_1.75rem_5rem_rgba(20,18,16,.3),inset_1px_1px_0_rgba(255,255,255,.65),inset_-1px_-1px_0_rgba(255,255,255,.2),inset_0_0_3rem_rgba(255,255,255,.1)] backdrop-blur-[14px] [text-shadow:0_1px_2px_rgba(255,255,255,.78)] before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:bg-[linear-gradient(135deg,rgba(255,255,255,.24),transparent_38%,rgba(255,255,255,.06))] before:content-[''] lg:flex lg:h-full lg:min-h-0 lg:flex-col">
+    <div className="relative mx-auto w-full overflow-hidden rounded-[clamp(1.25rem,3vw,2rem)] border border-white/[0.55] bg-white/[0.12] text-stone-950 shadow-[0_1.75rem_5rem_rgba(20,18,16,.3),inset_1px_1px_0_rgba(255,255,255,.75),inset_-1px_-1px_0_rgba(255,255,255,.2),inset_0_0_3rem_rgba(255,255,255,.1)] backdrop-blur-[14px] backdrop-saturate-140 [text-shadow:0_1px_2px_rgba(255,255,255,.78)] before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:bg-[linear-gradient(135deg,rgba(255,255,255,.24),transparent_38%,rgba(255,255,255,.06))] before:content-[''] lg:flex lg:h-full lg:min-h-0 lg:flex-col">
       <header className="relative z-[1] flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-white/40 px-[clamp(.875rem,2vw,2rem)] py-[clamp(.5rem,1.4vh,.875rem)]">
         <div className="flex items-center gap-2">
           <span
@@ -375,7 +375,7 @@ export function DashboardExperience({
                 />
               </section>
               <section className="mt-[clamp(.75rem,1.8vh,1.5rem)] grid gap-[clamp(.5rem,1.2vw,1rem)] sm:grid-cols-2 lg:shrink-0">
-                <div className="rounded-2xl border border-white/40 bg-white/15 p-[clamp(.75rem,1.5vw,1rem)] shadow-[inset_1px_1px_0_rgba(255,255,255,.5),inset_-1px_-1px_0_rgba(255,255,255,.12)] backdrop-blur-md">
+                <div className="rounded-2xl border border-white/[0.35] bg-white/[0.14] p-[clamp(.75rem,1.5vw,1rem)] shadow-[inset_0_1px_1px_rgba(255,255,255,.65),inset_-1px_-1px_0_rgba(255,255,255,.12)] backdrop-blur-[8px]">
                   <p className="text-xs font-medium uppercase tracking-[.18em] text-stone-700">
                     A thought for today
                   </p>
@@ -384,7 +384,7 @@ export function DashboardExperience({
                   </blockquote>
                   <p className="mt-1 text-sm text-stone-600">— {quotes[0]?.by}</p>
                 </div>
-                <div className="rounded-2xl border border-white/40 bg-white/15 p-[clamp(.75rem,1.5vw,1rem)] shadow-[inset_1px_1px_0_rgba(255,255,255,.5),inset_-1px_-1px_0_rgba(255,255,255,.12)] backdrop-blur-md">
+                <div className="rounded-2xl border border-white/[0.35] bg-white/[0.14] p-[clamp(.75rem,1.5vw,1rem)] shadow-[inset_0_1px_1px_rgba(255,255,255,.65),inset_-1px_-1px_0_rgba(255,255,255,.12)] backdrop-blur-[8px]">
                   <p className="text-xs font-medium uppercase tracking-[.18em] text-stone-700">
                     Today’s artwork
                   </p>
@@ -447,7 +447,7 @@ export function DashboardExperience({
                   {friends.map((friend) => (
                     <div
                       key={friend.id}
-                      className="flex items-center gap-3 rounded-2xl border border-white/40 bg-white/20 p-3 backdrop-blur-md"
+                      className="flex items-center gap-3 rounded-2xl border border-white/[0.35] bg-white/[0.14] p-3 shadow-[inset_0_1px_1px_rgba(255,255,255,.55)] backdrop-blur-[8px]"
                     >
                       <Avatar friend={friend} />
                       <span className="min-w-0 flex-1 truncate font-medium">
@@ -505,7 +505,7 @@ export function DashboardExperience({
                 <button
                   type="button"
                   onClick={() => setTab("Workspace")}
-                  className="rounded-2xl border border-white/40 bg-white/15 p-5 text-left shadow-[inset_1px_1px_0_rgba(255,255,255,.48)] backdrop-blur-md transition hover:bg-white/25"
+                  className="rounded-2xl border border-white/[0.35] bg-white/[0.14] p-5 text-left shadow-[inset_0_1px_1px_rgba(255,255,255,.6)] backdrop-blur-[8px] transition hover:bg-white/25"
                 >
                   <span className="font-display text-2xl">Study space</span>
                   <p className="mt-1 text-sm text-stone-600">Personal notes and focus sessions</p>
@@ -513,7 +513,7 @@ export function DashboardExperience({
                 <button
                   type="button"
                   onClick={() => setTab("Workspace")}
-                  className="rounded-2xl border border-white/40 bg-white/15 p-5 text-left shadow-[inset_1px_1px_0_rgba(255,255,255,.48)] backdrop-blur-md transition hover:bg-white/25"
+                  className="rounded-2xl border border-white/[0.35] bg-white/[0.14] p-5 text-left shadow-[inset_0_1px_1px_rgba(255,255,255,.6)] backdrop-blur-[8px] transition hover:bg-white/25"
                 >
                   <span className="font-display text-2xl">Work space</span>
                   <p className="mt-1 text-sm text-stone-600">A clear desk for your next idea</p>
@@ -531,7 +531,7 @@ export function DashboardExperience({
               </p>
               <form
                 onSubmit={saveNote}
-                className="mt-6 space-y-3 rounded-2xl border border-white/40 bg-white/15 p-4 shadow-[inset_1px_1px_0_rgba(255,255,255,.48)] backdrop-blur-md"
+                className="mt-6 space-y-3 rounded-2xl border border-white/[0.35] bg-white/[0.14] p-4 shadow-[inset_0_1px_1px_rgba(255,255,255,.6)] backdrop-blur-[8px]"
               >
                 <label className="block text-sm font-medium" htmlFor="workspace-note-title">
                   New note
@@ -561,7 +561,7 @@ export function DashboardExperience({
           )}
         </main>
 
-        <aside className="rounded-2xl border border-white/40 bg-white/15 p-[clamp(.875rem,1.7vw,1.25rem)] shadow-[inset_1px_1px_0_rgba(255,255,255,.52),inset_-1px_-1px_0_rgba(255,255,255,.12)] backdrop-blur-md lg:min-h-0 lg:overflow-y-auto">
+        <aside className="rounded-2xl border border-white/[0.35] bg-white/[0.14] p-[clamp(.875rem,1.7vw,1.25rem)] shadow-[inset_0_1px_1px_rgba(255,255,255,.65),inset_-1px_-1px_0_rgba(255,255,255,.12)] backdrop-blur-[8px] lg:min-h-0 lg:overflow-y-auto">
           <div className="flex items-center justify-between">
             <div>
               <h2 className="font-display text-2xl">Friends</h2>
@@ -579,7 +579,7 @@ export function DashboardExperience({
             </button>
           </div>
           {!user ? (
-            <p className="mt-5 rounded-xl border border-white/40 bg-white/20 p-3 text-sm text-stone-800 backdrop-blur-md">
+            <p className="mt-5 rounded-xl border border-white/[0.35] bg-white/[0.14] p-3 text-sm text-stone-800 backdrop-blur-[8px]">
               Sign in to connect with friends and see their presence.
             </p>
           ) : friends.length ? (
@@ -615,7 +615,7 @@ export function DashboardExperience({
       </div>
 
       <div className="relative z-[1] flex shrink-0 justify-center px-[clamp(.75rem,2vw,1.5rem)] pb-[clamp(.5rem,1.4vh,1rem)]">
-        <div className="flex w-full max-w-[min(100%,26rem)] items-center gap-[clamp(.25rem,1vw,.75rem)] rounded-full border border-white/40 bg-white/20 px-[clamp(.5rem,1.3vw,.875rem)] py-2 shadow-[0_.5rem_1.5rem_rgba(20,18,16,.2),inset_1px_1px_0_rgba(255,255,255,.7),inset_-1px_-1px_0_rgba(255,255,255,.16)] backdrop-blur-md">
+        <div className="flex w-full max-w-[min(100%,26rem)] items-center gap-[clamp(.25rem,1vw,.75rem)] rounded-full border border-white/[0.35] bg-white/[0.14] px-[clamp(.5rem,1.3vw,.875rem)] py-2 shadow-[0_.5rem_1.5rem_rgba(20,18,16,.2),inset_0_1px_1px_rgba(255,255,255,.75),inset_-1px_-1px_0_rgba(255,255,255,.16)] backdrop-blur-[8px]">
           <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-amber-100 to-rose-200">
             <Music2 className="size-5 text-stone-700" />
           </div>
@@ -830,9 +830,9 @@ function ActionTile({
     <button
       type="button"
       onClick={onClick}
-      className="group min-h-[clamp(5.25rem,11vh,7rem)] rounded-2xl border border-white/40 bg-white/15 p-[clamp(.5rem,1.25vw,.875rem)] text-left shadow-[inset_1px_1px_0_rgba(255,255,255,.5),inset_-1px_-1px_0_rgba(255,255,255,.12)] backdrop-blur-md transition hover:-translate-y-0.5 hover:bg-white/25 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-700"
+      className="group min-h-[clamp(5.25rem,11vh,7rem)] rounded-2xl border border-white/[0.35] bg-white/[0.14] p-[clamp(.5rem,1.25vw,.875rem)] text-left shadow-[inset_0_1px_1px_rgba(255,255,255,.65),inset_-1px_-1px_0_rgba(255,255,255,.12)] backdrop-blur-[8px] transition hover:-translate-y-0.5 hover:bg-white/25 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-700"
     >
-      <span className="flex size-8 items-center justify-center rounded-xl border border-white/40 bg-white/20 text-stone-900 group-hover:bg-white/30">
+      <span className="flex size-8 items-center justify-center rounded-xl border border-white/[0.35] bg-white/[0.14] text-stone-900 group-hover:bg-white/30">
         {icon}
       </span>
       <span className="mt-2 block text-sm font-medium">{title}</span>
@@ -851,7 +851,7 @@ function EmptyState({
   onClick: () => void;
 }) {
   return (
-    <div className="mt-5 rounded-2xl border border-dashed border-white/45 bg-white/15 p-5 text-center backdrop-blur-md">
+    <div className="mt-5 rounded-2xl border border-dashed border-white/[0.35] bg-white/[0.14] p-5 text-center backdrop-blur-[8px]">
       <p className="text-sm text-stone-600">{text}</p>
       <button
         type="button"
