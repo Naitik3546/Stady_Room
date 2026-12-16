@@ -1,69 +1,40 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
-import { PrismFilters, type PrismRefs } from "./PrismFilters";
+import type { CSSProperties, ElementType, ReactNode } from "react";
 
-const BASE = { r: 46, g: 42, b: 38 };
+type GlassCardProps = {
+  children: ReactNode;
+  as?: ElementType;
+  className?: string;
+  /** Width of the refracting border ring in px. Defaults to --glass-ring-width (36px, 28px on phones). */
+  ringWidth?: number;
+  /** Corner radius in px; the inner bevel follows it. */
+  radius?: number;
+  "aria-label"?: string;
+};
 
-export function GlassCard({ children }: { children: ReactNode }) {
-  const refs = useRef<PrismRefs | null>(null);
-  const [svgGlass, setSvgGlass] = useState(false);
-
-  useEffect(() => {
-    // Only Chromium renders url() inside backdrop-filter.
-    const ua = navigator.userAgent;
-    const chromium = /Chrome|Chromium|Edg\//.test(ua) && !/Firefox|FxiOS|CriOS.*Safari\/6/.test(ua);
-    setSvgGlass(chromium && CSS.supports("backdrop-filter", "url(#prism-warp)"));
-  }, []);
-
-  useEffect(() => {
-    if (!svgGlass) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) return;
-    let raf = 0;
-    let last = 0;
-    let target = 0;
-    let current = 0;
-    const onMove = (e: PointerEvent) => {
-      const dx = e.clientX / window.innerWidth - 0.5;
-      const dy = e.clientY / window.innerHeight - 0.5;
-      target = Math.min(1, Math.hypot(dx, dy) * 2);
-    };
-    const tick = (t: number) => {
-      raf = requestAnimationFrame(tick);
-      if (t - last < 33) return; // ~30fps throttle
-      last = t;
-      current += (target - current) * 0.08;
-      const r = refs.current;
-      if (!r) return;
-      const s = t / 1000;
-      const fx = 0.006 + Math.sin(s * 0.25) * 0.001;
-      const fy = 0.009 + Math.cos(s * 0.2) * 0.001;
-      r.turb?.setAttribute("baseFrequency", `${fx.toFixed(5)} ${fy.toFixed(5)}`);
-      const k = 1 + current * 0.08;
-      r.r?.setAttribute("scale", String(BASE.r * k));
-      r.g?.setAttribute("scale", String(BASE.g * k));
-      r.b?.setAttribute("scale", String(BASE.b * k));
-    };
-    window.addEventListener("pointermove", onMove, { passive: true });
-    raf = requestAnimationFrame(tick);
-    return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener("pointermove", onMove);
-    };
-  }, [svgGlass]);
+/**
+ * Prism Warp liquid glass: a clear centre framed by a thick refracting ring.
+ * Requires <PrismFilters /> mounted once; falls back to frosted glass where SVG backdrops are unsupported.
+ */
+export function GlassCard({
+  children,
+  as: Tag = "section",
+  className = "",
+  ringWidth,
+  radius = 40,
+  "aria-label": ariaLabel,
+}: GlassCardProps) {
+  const style = {
+    "--glass-radius": `${radius}px`,
+    ...(ringWidth ? { "--glass-ring-width": `${ringWidth}px` } : null),
+    borderRadius: radius,
+  } as CSSProperties;
 
   return (
-    <section
-      aria-label="Dashboard"
-      className={`${svgGlass ? "prism-on " : ""}relative w-full max-w-[min(100%,76rem)] rounded-[clamp(1.25rem,3vw,2.25rem)] shadow-glass-drop lg:h-full lg:min-h-0`}
-    >
-      <PrismFilters ref={refs} />
-      {/* Border ring: masked to the frame only, center stays clear */}
-      <div
-        aria-hidden="true"
-        className={`glass-ring ${svgGlass ? "glass-ring-prism" : "glass-ring-frost"}`}
-      />
-      <div aria-hidden="true" className="glass-rim" />
-      <div className="relative lg:h-full lg:min-h-0">{children}</div>
-    </section>
+    <Tag aria-label={ariaLabel} style={style} className={`glass-card relative isolate ${className}`}>
+      <span aria-hidden="true" className="glass-ring" />
+      <span aria-hidden="true" className="glass-sheen" />
+      <span aria-hidden="true" className="glass-rim" />
+      <div className="relative h-full min-h-0">{children}</div>
+    </Tag>
   );
 }

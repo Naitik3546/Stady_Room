@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import { Clock } from "../Clock";
 import { PaintingSearch } from "../PaintingSearch";
+import { PrismGlass } from "../PrismGlass";
 import { paintingUrl, quotes, type Painting } from "../../data/paintings";
 import { usePaintingTone } from "../../hooks/use-painting-tone";
 import { supabase } from "../../integrations/supabase/client";
@@ -380,7 +381,7 @@ export function DashboardExperience({
                 />
               </section>
               <section className="mt-[clamp(.75rem,1.8vh,1.5rem)] grid gap-[clamp(.5rem,1.2vw,1rem)] sm:grid-cols-2 lg:shrink-0">
-                <div className="prism-tile rounded-2xl p-[clamp(.75rem,1.5vw,1rem)]">
+                <div className="prism-tile rounded-2xl p-[clamp(.75rem,1.5vw,1rem)]"><PrismGlass />
                   <p className="text-xs font-medium uppercase tracking-[.18em] text-ink-muted">
                     A thought for today
                   </p>
@@ -389,7 +390,7 @@ export function DashboardExperience({
                   </blockquote>
                   <p className="mt-1 text-sm text-ink-muted">— {quotes[0]?.by}</p>
                 </div>
-                <div className="prism-tile rounded-2xl p-[clamp(.75rem,1.5vw,1rem)]">
+                <div className="prism-tile rounded-2xl p-[clamp(.75rem,1.5vw,1rem)]"><PrismGlass />
                   <p className="text-xs font-medium uppercase tracking-[.18em] text-ink-muted">
                     Today’s artwork
                   </p>
@@ -453,7 +454,7 @@ export function DashboardExperience({
                     <div
                       key={friend.id}
                       className="prism-tile flex items-center gap-3 rounded-2xl p-3"
-                    >
+                    ><PrismGlass />
                       <Avatar friend={friend} />
                       <span className="min-w-0 flex-1 truncate font-medium">
                         @{friend.username}
@@ -511,7 +512,7 @@ export function DashboardExperience({
                   type="button"
                   onClick={() => setTab("Workspace")}
                   className="prism-tile rounded-2xl p-5 text-left transition hover:bg-white/25"
-                >
+                ><PrismGlass />
                   <span className="font-display text-2xl">Study space</span>
                   <p className="mt-1 text-sm text-ink-muted">Personal notes and focus sessions</p>
                 </button>
@@ -519,7 +520,7 @@ export function DashboardExperience({
                   type="button"
                   onClick={() => setTab("Workspace")}
                   className="prism-tile rounded-2xl p-5 text-left transition hover:bg-white/25"
-                >
+                ><PrismGlass />
                   <span className="font-display text-2xl">Work space</span>
                   <p className="mt-1 text-sm text-ink-muted">A clear desk for your next idea</p>
                 </button>
@@ -534,7 +535,7 @@ export function DashboardExperience({
                   ? "Notes sync to your account."
                   : "Notes save on this device until you sign in."}
               </p>
-              <form onSubmit={saveNote} className="prism-tile mt-6 space-y-3 rounded-2xl p-4">
+              <form onSubmit={saveNote} className="prism-tile mt-6 flex flex-col gap-3 rounded-2xl p-4"><PrismGlass />
                 <label className="block text-sm font-medium" htmlFor="workspace-note-title">
                   New note
                 </label>
@@ -559,7 +560,7 @@ export function DashboardExperience({
                     className="prism-input w-full p-3"
                   />
                 </GlassField>
-                <button className="rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-ink-inverse [text-shadow:none] hover:opacity-85">
+                <button className="self-start rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-ink-inverse [text-shadow:none] hover:opacity-85">
                   Save note
                 </button>
               </form>
@@ -567,7 +568,7 @@ export function DashboardExperience({
           )}
         </main>
 
-        <aside className="prism-tile rounded-2xl p-[clamp(.875rem,1.7vw,1.25rem)] lg:min-h-0 lg:overflow-y-auto">
+        <aside className="prism-tile rounded-2xl p-[clamp(.875rem,1.7vw,1.25rem)] lg:min-h-0 lg:overflow-y-auto"><PrismGlass />
           <div className="flex items-center justify-between">
             <div>
               <h2 className="font-display text-2xl">Friends</h2>
@@ -585,7 +586,7 @@ export function DashboardExperience({
             </button>
           </div>
           {!user ? (
-            <p className="prism-tile mt-5 rounded-xl p-3 text-sm text-ink">
+            <p className="prism-tile mt-5 rounded-xl p-3 text-sm text-ink"><PrismGlass />
               Sign in to connect with friends and see their presence.
             </p>
           ) : friends.length ? (
@@ -621,7 +622,7 @@ export function DashboardExperience({
       </div>
 
       <div className="relative z-[1] flex shrink-0 justify-center px-[clamp(.75rem,2vw,1.5rem)] pb-[max(clamp(.5rem,1.4vh,1rem),env(safe-area-inset-bottom))]">
-        <div className="prism-tile prism-pill flex w-full max-w-[min(100%,26rem)] items-center gap-[clamp(.25rem,1vw,.75rem)] rounded-full px-[clamp(.5rem,1.3vw,.875rem)] py-2">
+        <div className="prism-tile prism-pill flex w-full max-w-[min(100%,26rem)] items-center gap-[clamp(.25rem,1vw,.75rem)] rounded-full px-[clamp(.5rem,1.3vw,.875rem)] py-2"><PrismGlass />
           <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-amber-100 to-rose-200">
             <Music2 className="size-5 text-stone-700" />
           </div>
@@ -754,7 +755,7 @@ export function DashboardExperience({
               </p>
               {friends.length ? (
                 friends.map((friend) => (
-                  <div key={friend.id} className="flex items-center gap-3 prism-tile rounded-xl p-3">
+                  <div key={friend.id} className="flex items-center gap-3 prism-tile rounded-xl p-3"><PrismGlass />
                     <Avatar friend={friend} />
                     <span className="flex-1">@{friend.username}</span>
                     <button
@@ -828,7 +829,7 @@ export function DashboardExperience({
 }
 
 function GlassField({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <span className={`prism-tile prism-field block ${className}`}>{children}</span>;
+  return <span className={`prism-tile prism-field block ${className}`}><PrismGlass />{children}</span>;
 }
 
 function ActionTile({
@@ -847,7 +848,7 @@ function ActionTile({
       type="button"
       onClick={onClick}
       className="prism-tile group min-h-[clamp(5.25rem,11vh,7rem)] rounded-2xl p-[clamp(.5rem,1.25vw,.875rem)] text-left transition hover:-translate-y-0.5 hover:bg-white/25 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
-    >
+    ><PrismGlass />
       <span className="flex size-8 items-center justify-center rounded-xl border border-white/[0.35] bg-white/[0.12] text-ink group-hover:bg-white/30">
         {icon}
       </span>
@@ -867,7 +868,7 @@ function EmptyState({
   onClick: () => void;
 }) {
   return (
-    <div className="prism-tile mt-5 rounded-2xl p-5 text-center">
+    <div className="prism-tile mt-5 rounded-2xl p-5 text-center"><PrismGlass />
       <p className="text-sm text-ink-muted">{text}</p>
       <button
         type="button"
@@ -1042,7 +1043,7 @@ function Modal({
         aria-modal="true"
         aria-labelledby="aura-modal-title"
         className="prism-tile w-full max-w-md rounded-3xl p-5 sm:p-7"
-      >
+      ><PrismGlass />
         <div className="mb-5 flex items-center justify-between gap-4">
           <h2 id="aura-modal-title" className="font-display text-3xl">
             {title}

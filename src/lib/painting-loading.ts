@@ -7,8 +7,16 @@ function read(key: string): string | null {
   try { return localStorage.getItem(key); } catch { return null; }
 }
 
+/** Bright, high-detail startup artwork so the glass refraction is visible right away. */
+const STARTUP_PAINTING = "The Poppy Field";
+
 /** Synchronous selection, invoked after hydration without waiting for a download. */
 export function selectInitialPainting(rand: () => number = Math.random) {
+  const startup = paintings.findIndex((painting) => painting.title === STARTUP_PAINTING);
+  if (startup >= 0) {
+    try { localStorage.setItem(LAST_PAINTING_KEY, String(startup)); } catch {}
+    return { painting: paintings[startup] ?? null, cached: false };
+  }
   const saved = read(NEXT_PAINTING_KEY);
   const previous = read(LAST_PAINTING_KEY);
   const last = previous === null ? null : Number(previous);
