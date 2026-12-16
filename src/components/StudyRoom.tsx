@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { BackgroundPainting } from "./BackgroundPainting";
 import { GlassCard } from "./GlassCard";
+import { PrismFilters } from "./PrismFilters";
 import { DashboardExperience } from "./home/DashboardExperience";
 import { paintings, type Painting, pickNext } from "../data/paintings";
 import { selectInitialPainting, scheduleNextPainting } from "../lib/painting-loading";
@@ -189,7 +190,12 @@ export function StudyRoom() {
           <h1 ref={dashHeading} tabIndex={-1} className="sr-only">
             Study dashboard
           </h1>
-          <GlassCard>
+          <PrismFilters />
+          <GlassCard
+            aria-label="Dashboard"
+            radius={36}
+            className="w-full max-w-[min(100%,76rem)] lg:h-full lg:min-h-0"
+          >
             <DashboardExperience
               painting={painting}
               onSelectPainting={showPainting}
