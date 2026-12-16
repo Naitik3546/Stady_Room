@@ -21,7 +21,8 @@ import {
 } from "lucide-react";
 import { Clock } from "../Clock";
 import { PaintingSearch } from "../PaintingSearch";
-import { quotes, type Painting } from "../../data/paintings";
+import { paintingUrl, quotes, type Painting } from "../../data/paintings";
+import { usePaintingTone } from "../../hooks/use-painting-tone";
 import { supabase } from "../../integrations/supabase/client";
 import type { RealtimeChannel } from "@supabase/supabase-js";
 
@@ -31,7 +32,7 @@ type Friend = { id: string; username: string; avatar_url: string | null };
 type SessionUser = { id: string; email: string | undefined };
 
 const buttonClass =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-full transition hover:bg-black/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-700";
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-full transition hover:bg-ink/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink";
 
 export function DashboardExperience({
   painting,
@@ -46,6 +47,7 @@ export function DashboardExperience({
   onNext: () => void;
   onShuffle: () => void;
 }) {
+  const tone = usePaintingTone(painting ? paintingUrl(painting) : null);
   const [tab, setTab] = useState<Tab>("Home");
   const [action, setAction] = useState<Action>(null);
   const [user, setUser] = useState<SessionUser | null>(null);
@@ -282,14 +284,17 @@ export function DashboardExperience({
   const title = ["Lo-fi Rain Study", "Soft Rain", "Ocean Waves"][track % 3];
 
   return (
-    <div className="aura-prism-panel relative mx-auto w-full overflow-hidden rounded-[clamp(1.25rem,3vw,2rem)] text-stone-950 [text-shadow:0_1px_2px_rgba(255,255,255,.84),0_0_8px_rgba(255,255,255,.22)] before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:bg-[linear-gradient(135deg,rgba(255,255,255,.08),transparent_38%,rgba(255,255,255,.02))] before:content-[''] lg:flex lg:h-full lg:min-h-0 lg:flex-col">
+    <div
+      data-tone={tone}
+      className="aura-prism-panel relative mx-auto w-full overflow-hidden rounded-[clamp(1.25rem,3vw,2rem)] before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:bg-[linear-gradient(135deg,rgba(255,255,255,.08),transparent_38%,rgba(255,255,255,.02))] before:content-[''] lg:flex lg:h-full lg:min-h-0 lg:flex-col"
+    >
       <header className="relative z-[1] flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-white/40 px-[clamp(.875rem,2vw,2rem)] py-[clamp(.5rem,1.4vh,.875rem)]">
         <div className="flex items-center gap-2">
           <span
             aria-hidden="true"
-            className="flex size-8 items-center justify-center rounded-full border border-stone-700"
+            className="flex size-8 items-center justify-center rounded-full border border-ink"
           >
-            <span className="size-3 rounded-full border border-stone-700" />
+            <span className="size-3 rounded-full border border-ink" />
           </span>
           <span className="font-display text-2xl">Aura</span>
         </div>
@@ -300,11 +305,11 @@ export function DashboardExperience({
               type="button"
               onClick={() => setTab(item)}
               aria-current={tab === item ? "page" : undefined}
-              className={`relative min-h-11 rounded-full px-3 text-sm transition hover:bg-black/5 sm:px-4 ${tab === item ? "font-medium" : "text-stone-600"}`}
+              className={`relative min-h-11 rounded-full px-3 text-sm transition hover:bg-ink/10 sm:px-4 ${tab === item ? "font-medium" : "text-ink-muted"}`}
             >
               {item}
               {tab === item && (
-                <span className="absolute bottom-1 left-1/2 size-1 -translate-x-1/2 rounded-full bg-stone-800" />
+                <span className="absolute bottom-1 left-1/2 size-1 -translate-x-1/2 rounded-full bg-ink" />
               )}
             </button>
           ))}
@@ -335,7 +340,7 @@ export function DashboardExperience({
             <>
               <section className="py-3 sm:py-5 lg:flex lg:min-h-0 lg:flex-1 lg:flex-col lg:justify-center lg:py-[clamp(.25rem,1.2vh,.75rem)]">
                 <Clock />
-                <p className="mt-1 text-center text-xs tracking-wide text-stone-700">
+                <p className="mt-1 text-center text-xs tracking-wide text-ink-muted">
                   {timezone || "\u00a0"}
                 </p>
               </section>
@@ -376,22 +381,22 @@ export function DashboardExperience({
               </section>
               <section className="mt-[clamp(.75rem,1.8vh,1.5rem)] grid gap-[clamp(.5rem,1.2vw,1rem)] sm:grid-cols-2 lg:shrink-0">
                 <div className="prism-tile rounded-2xl p-[clamp(.75rem,1.5vw,1rem)]">
-                  <p className="text-xs font-medium uppercase tracking-[.18em] text-stone-700">
+                  <p className="text-xs font-medium uppercase tracking-[.18em] text-ink-muted">
                     A thought for today
                   </p>
                   <blockquote className="mt-2 font-display text-xl leading-snug">
                     “{quotes[0]?.text}”
                   </blockquote>
-                  <p className="mt-1 text-sm text-stone-600">— {quotes[0]?.by}</p>
+                  <p className="mt-1 text-sm text-ink-muted">— {quotes[0]?.by}</p>
                 </div>
                 <div className="prism-tile rounded-2xl p-[clamp(.75rem,1.5vw,1rem)]">
-                  <p className="text-xs font-medium uppercase tracking-[.18em] text-stone-700">
+                  <p className="text-xs font-medium uppercase tracking-[.18em] text-ink-muted">
                     Today’s artwork
                   </p>
                   <p className="mt-2 font-display text-xl italic">
                     {painting?.title ?? "Art for a quieter day"}
                   </p>
-                  <p className="text-sm text-stone-600">
+                  <p className="text-sm text-ink-muted">
                     {painting?.artist}
                     {painting ? ` · ${painting.year}` : ""}
                   </p>
@@ -428,11 +433,11 @@ export function DashboardExperience({
           {tab === "Friends" && (
             <section className="py-8">
               <h1 className="font-display text-4xl">Friends</h1>
-              <p className="mt-1 text-sm text-stone-600">
+              <p className="mt-1 text-sm text-ink-muted">
                 Find your people and see when they’re around.
               </p>
               {friendError && (
-                <p role="alert" className="mt-5 rounded-xl bg-red-50 p-3 text-sm text-red-800">
+                <p role="alert" className="mt-5 rounded-xl bg-red-50 p-3 text-sm text-red-800 [text-shadow:none]">
                   {friendError}
                 </p>
               )}
@@ -453,7 +458,7 @@ export function DashboardExperience({
                       <span className="min-w-0 flex-1 truncate font-medium">
                         @{friend.username}
                       </span>
-                      <span className="flex items-center gap-1.5 text-xs text-stone-500">
+                      <span className="flex items-center gap-1.5 text-xs text-ink-muted">
                         <i
                           className={`size-2 rounded-full ${
                             presence[friend.id] === "online"
@@ -500,7 +505,7 @@ export function DashboardExperience({
           {tab === "Spaces" && (
             <section className="py-8">
               <h1 className="font-display text-4xl">Spaces</h1>
-              <p className="mt-1 text-sm text-stone-600">A calm place for every kind of focus.</p>
+              <p className="mt-1 text-sm text-ink-muted">A calm place for every kind of focus.</p>
               <div className="mt-6 grid gap-3 sm:grid-cols-2">
                 <button
                   type="button"
@@ -508,7 +513,7 @@ export function DashboardExperience({
                   className="prism-tile rounded-2xl p-5 text-left transition hover:bg-white/25"
                 >
                   <span className="font-display text-2xl">Study space</span>
-                  <p className="mt-1 text-sm text-stone-600">Personal notes and focus sessions</p>
+                  <p className="mt-1 text-sm text-ink-muted">Personal notes and focus sessions</p>
                 </button>
                 <button
                   type="button"
@@ -516,7 +521,7 @@ export function DashboardExperience({
                   className="prism-tile rounded-2xl p-5 text-left transition hover:bg-white/25"
                 >
                   <span className="font-display text-2xl">Work space</span>
-                  <p className="mt-1 text-sm text-stone-600">A clear desk for your next idea</p>
+                  <p className="mt-1 text-sm text-ink-muted">A clear desk for your next idea</p>
                 </button>
               </div>
             </section>
@@ -524,7 +529,7 @@ export function DashboardExperience({
           {tab === "Workspace" && (
             <section className="py-8">
               <h1 className="font-display text-4xl">Your workspace</h1>
-              <p className="mt-1 text-sm text-stone-600">
+              <p className="mt-1 text-sm text-ink-muted">
                 {user
                   ? "Notes sync to your account."
                   : "Notes save on this device until you sign in."}
@@ -533,24 +538,28 @@ export function DashboardExperience({
                 <label className="block text-sm font-medium" htmlFor="workspace-note-title">
                   New note
                 </label>
-                <input
-                  id="workspace-note-title"
-                  value={noteTitle}
-                  onChange={(e) => setNoteTitle(e.target.value)}
-                  placeholder="Note title"
-                  maxLength={120}
-                  required
-                  className="min-h-11 w-full rounded-xl border border-white/45 bg-white/25 px-3 text-stone-950 outline-none backdrop-blur-md placeholder:text-stone-700 focus:ring-2 focus:ring-stone-700"
-                />
-                <textarea
-                  value={noteBody}
-                  onChange={(e) => setNoteBody(e.target.value)}
-                  placeholder="Write something worth remembering…"
-                  maxLength={20000}
-                  rows={4}
-                  className="w-full rounded-xl border border-white/45 bg-white/25 p-3 text-stone-950 outline-none backdrop-blur-md placeholder:text-stone-700 focus:ring-2 focus:ring-stone-700"
-                />
-                <button className="rounded-full bg-stone-900 px-5 py-2.5 text-sm font-medium text-white hover:bg-stone-700">
+                <GlassField>
+                  <input
+                    id="workspace-note-title"
+                    value={noteTitle}
+                    onChange={(e) => setNoteTitle(e.target.value)}
+                    placeholder="Note title"
+                    maxLength={120}
+                    required
+                    className="prism-input min-h-11 w-full px-3"
+                  />
+                </GlassField>
+                <GlassField>
+                  <textarea
+                    value={noteBody}
+                    onChange={(e) => setNoteBody(e.target.value)}
+                    placeholder="Write something worth remembering…"
+                    maxLength={20000}
+                    rows={4}
+                    className="prism-input w-full p-3"
+                  />
+                </GlassField>
+                <button className="rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-ink-inverse [text-shadow:none] hover:opacity-85">
                   Save note
                 </button>
               </form>
@@ -562,7 +571,7 @@ export function DashboardExperience({
           <div className="flex items-center justify-between">
             <div>
               <h2 className="font-display text-2xl">Friends</h2>
-              <p className="text-xs text-stone-700">
+              <p className="text-xs text-ink-muted">
                 {user ? `${friends.length} connected` : "Your circle, at a glance"}
               </p>
             </div>
@@ -576,7 +585,7 @@ export function DashboardExperience({
             </button>
           </div>
           {!user ? (
-            <p className="prism-tile mt-5 rounded-xl p-3 text-sm text-stone-800">
+            <p className="prism-tile mt-5 rounded-xl p-3 text-sm text-ink">
               Sign in to connect with friends and see their presence.
             </p>
           ) : friends.length ? (
@@ -601,10 +610,10 @@ export function DashboardExperience({
               ))}
             </ul>
           ) : (
-            <p className="mt-5 text-sm text-stone-700">No friends yet. Add someone by username.</p>
+            <p className="mt-5 text-sm text-ink-muted">No friends yet. Add someone by username.</p>
           )}
           {friendError && (
-            <p role="alert" className="mt-3 text-xs text-red-700">
+            <p role="alert" className="mt-3 text-xs rounded-lg bg-red-50 px-2 py-1 text-red-800 [text-shadow:none]">
               {friendError}
             </p>
           )}
@@ -618,7 +627,7 @@ export function DashboardExperience({
           </div>
           <div className="min-w-0 flex-1">
             <p className="truncate text-sm font-medium">{title}</p>
-            <p className="text-xs text-stone-700">Ambient tone · Aura</p>
+            <p className="text-xs text-ink-muted">Ambient tone · Aura</p>
           </div>
           <button
             type="button"
@@ -633,7 +642,7 @@ export function DashboardExperience({
             aria-label={playing ? "Pause ambient audio" : "Play ambient audio"}
             onClick={() => void toggleMusic()}
             className={
-              buttonClass + " size-10 bg-stone-900 text-white hover:bg-stone-700 hover:text-white"
+              buttonClass + " size-10 bg-ink text-ink-inverse [text-shadow:none] hover:opacity-85"
             }
           >
             {playing ? <Pause className="size-4" /> : <Play className="size-4" />}
@@ -646,13 +655,13 @@ export function DashboardExperience({
           >
             <ChevronRight className="size-4" />
           </button>
-          <Volume2 className="hidden size-4 text-stone-500 sm:block" aria-hidden="true" />
+          <Volume2 className="hidden size-4 text-ink-muted sm:block" aria-hidden="true" />
         </div>
       </div>
       {message && (
         <div
           role="status"
-          className="mx-auto mb-4 w-fit rounded-full bg-stone-900 px-4 py-2 text-sm text-white"
+          className="mx-auto mb-4 w-fit rounded-full bg-ink px-4 py-2 text-sm text-ink-inverse [text-shadow:none]"
         >
           {message}
         </div>
@@ -678,21 +687,23 @@ export function DashboardExperience({
         >
           {action === "friends" && (
             <form onSubmit={findFriend} className="space-y-3">
-              <p className="text-sm text-stone-600">Search by a unique Aura username.</p>
+              <p className="text-sm text-ink-muted">Search by a unique Aura username.</p>
               <div className="flex gap-2">
-                <input
-                  autoFocus
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  placeholder="@username"
-                  className="min-h-11 min-w-0 flex-1 rounded-xl border border-stone-900/15 bg-white px-3"
-                />
-                <button className="min-h-11 rounded-xl bg-stone-900 px-4 text-white">
+                <GlassField className="min-w-0 flex-1">
+                  <input
+                    autoFocus
+                    value={query}
+                    onChange={(e) => setQuery(e.target.value)}
+                    placeholder="@username"
+                    className="prism-input min-h-11 w-full px-3"
+                  />
+                </GlassField>
+                <button className="min-h-11 rounded-xl bg-ink px-4 text-ink-inverse [text-shadow:none]">
                   <Search className="size-4" />
                 </button>
               </div>
               {message && (
-                <p role="status" className="text-sm text-stone-700">
+                <p role="status" className="text-sm text-ink-muted">
                   {message}
                 </p>
               )}
@@ -700,33 +711,37 @@ export function DashboardExperience({
           )}
           {action === "note" && (
             <form onSubmit={saveNote} className="space-y-3">
-              <p className="text-sm text-stone-600">
+              <p className="text-sm text-ink-muted">
                 {user
                   ? "This note will be saved to your account."
                   : "This note will be saved locally on this device."}
               </p>
-              <input
-                autoFocus
-                value={noteTitle}
-                onChange={(e) => setNoteTitle(e.target.value)}
-                placeholder="Note title"
-                maxLength={120}
-                required
-                className="min-h-11 w-full rounded-xl border border-stone-900/15 bg-white px-3"
-              />
-              <textarea
-                value={noteBody}
-                onChange={(e) => setNoteBody(e.target.value)}
-                placeholder="Write a quick note…"
-                maxLength={20000}
-                rows={4}
-                className="w-full rounded-xl border border-stone-900/15 bg-white p-3"
-              />
-              <button className="rounded-full bg-stone-900 px-5 py-2.5 text-sm text-white">
+              <GlassField>
+                <input
+                  autoFocus
+                  value={noteTitle}
+                  onChange={(e) => setNoteTitle(e.target.value)}
+                  placeholder="Note title"
+                  maxLength={120}
+                  required
+                  className="prism-input min-h-11 w-full px-3"
+                />
+              </GlassField>
+              <GlassField>
+                <textarea
+                  value={noteBody}
+                  onChange={(e) => setNoteBody(e.target.value)}
+                  placeholder="Write a quick note…"
+                  maxLength={20000}
+                  rows={4}
+                  className="prism-input w-full p-3"
+                />
+              </GlassField>
+              <button className="rounded-full bg-ink px-5 py-2.5 text-sm text-ink-inverse [text-shadow:none]">
                 Save note
               </button>
               {message && (
-                <p role="status" className="text-sm text-stone-700">
+                <p role="status" className="text-sm text-ink-muted">
                   {message}
                 </p>
               )}
@@ -734,12 +749,12 @@ export function DashboardExperience({
           )}
           {action === "call" && (
             <div className="space-y-3">
-              <p className="text-sm text-stone-600">
+              <p className="text-sm text-ink-muted">
                 Choose a friend to invite to a voice or video call.
               </p>
               {friends.length ? (
                 friends.map((friend) => (
-                  <div key={friend.id} className="flex items-center gap-3 rounded-xl bg-white p-3">
+                  <div key={friend.id} className="flex items-center gap-3 prism-tile rounded-xl p-3">
                     <Avatar friend={friend} />
                     <span className="flex-1">@{friend.username}</span>
                     <button
@@ -776,7 +791,7 @@ export function DashboardExperience({
                 />
               )}
               {message && (
-                <p role="status" className="text-sm text-stone-700">
+                <p role="status" className="text-sm text-ink-muted">
                   {message}
                 </p>
               )}
@@ -792,7 +807,7 @@ export function DashboardExperience({
             />
           )}
           {action === "workspace" && (
-            <div className="space-y-3 text-sm text-stone-600">
+            <div className="space-y-3 text-sm text-ink-muted">
               <p>Your personal workspace is ready for notes and focus sessions.</p>
               <button
                 type="button"
@@ -800,7 +815,7 @@ export function DashboardExperience({
                   setTab("Workspace");
                   setAction(null);
                 }}
-                className="rounded-full bg-stone-900 px-5 py-2.5 text-white"
+                className="rounded-full bg-ink px-5 py-2.5 text-ink-inverse [text-shadow:none]"
               >
                 Open workspace
               </button>
@@ -810,6 +825,10 @@ export function DashboardExperience({
       )}
     </div>
   );
+}
+
+function GlassField({ children, className = "" }: { children: ReactNode; className?: string }) {
+  return <span className={`prism-tile prism-field block ${className}`}>{children}</span>;
 }
 
 function ActionTile({
@@ -827,13 +846,13 @@ function ActionTile({
     <button
       type="button"
       onClick={onClick}
-      className="prism-tile group min-h-[clamp(5.25rem,11vh,7rem)] rounded-2xl p-[clamp(.5rem,1.25vw,.875rem)] text-left transition hover:-translate-y-0.5 hover:bg-white/25 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-700"
+      className="prism-tile group min-h-[clamp(5.25rem,11vh,7rem)] rounded-2xl p-[clamp(.5rem,1.25vw,.875rem)] text-left transition hover:-translate-y-0.5 hover:bg-white/25 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
     >
-      <span className="flex size-8 items-center justify-center rounded-xl border border-white/[0.35] bg-white/[0.12] text-stone-900 group-hover:bg-white/30">
+      <span className="flex size-8 items-center justify-center rounded-xl border border-white/[0.35] bg-white/[0.12] text-ink group-hover:bg-white/30">
         {icon}
       </span>
       <span className="mt-2 block text-sm font-medium">{title}</span>
-      <span className="block text-xs text-stone-500">{detail}</span>
+      <span className="block text-xs text-ink-muted">{detail}</span>
     </button>
   );
 }
@@ -849,11 +868,11 @@ function EmptyState({
 }) {
   return (
     <div className="prism-tile mt-5 rounded-2xl p-5 text-center">
-      <p className="text-sm text-stone-600">{text}</p>
+      <p className="text-sm text-ink-muted">{text}</p>
       <button
         type="button"
         onClick={onClick}
-        className="mt-3 rounded-full bg-stone-900 px-4 py-2 text-sm font-medium text-white"
+        className="mt-3 rounded-full bg-ink px-4 py-2 text-sm font-medium text-ink-inverse [text-shadow:none]"
       >
         {action}
       </button>
@@ -910,11 +929,11 @@ function AccountForm({
   if (user)
     return (
       <div className="space-y-3">
-        <p className="text-sm text-stone-600">Signed in as {user.email ?? "your Aura account"}.</p>
+        <p className="text-sm text-ink-muted">Signed in as {user.email ?? "your Aura account"}.</p>
         <button
           type="button"
           onClick={() => void supabase.auth.signOut()}
-          className="rounded-full border border-stone-900/15 px-4 py-2 text-sm"
+          className="rounded-full border border-ink/40 px-4 py-2 text-sm"
         >
           Sign out
         </button>
@@ -925,49 +944,55 @@ function AccountForm({
       <form onSubmit={submit} className="space-y-3">
         <label className="block text-sm">
           Email
-          <input
-            type="email"
-            required
-            autoComplete="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            className="mt-1 min-h-11 w-full rounded-xl border border-stone-900/15 bg-white px-3"
-          />
+          <GlassField className="mt-1">
+            <input
+              type="email"
+              required
+              autoComplete="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              className="prism-input min-h-11 w-full px-3"
+            />
+          </GlassField>
         </label>
         {register && (
           <label className="block text-sm">
             Username
-            <input
-              required
-              minLength={3}
-              maxLength={20}
-              pattern="[a-zA-Z0-9_]+"
-              value={username}
-              onChange={(e) => setUsername(e.target.value)}
-              className="mt-1 min-h-11 w-full rounded-xl border border-stone-900/15 bg-white px-3"
-            />
+            <GlassField className="mt-1">
+              <input
+                required
+                minLength={3}
+                maxLength={20}
+                pattern="[a-zA-Z0-9_]+"
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
+                className="prism-input min-h-11 w-full px-3"
+              />
+            </GlassField>
           </label>
         )}
         <label className="block text-sm">
           Password
-          <input
-            type="password"
-            required
-            minLength={6}
-            autoComplete={register ? "new-password" : "current-password"}
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            className="mt-1 min-h-11 w-full rounded-xl border border-stone-900/15 bg-white px-3"
-          />
+          <GlassField className="mt-1">
+            <input
+              type="password"
+              required
+              minLength={6}
+              autoComplete={register ? "new-password" : "current-password"}
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              className="prism-input min-h-11 w-full px-3"
+            />
+          </GlassField>
         </label>
         {error && (
-          <p role="alert" className="text-sm text-red-700">
+          <p role="alert" className="text-sm rounded-lg bg-red-50 px-2 py-1 text-red-800 [text-shadow:none]">
             {error}
           </p>
         )}
         <button
           disabled={busy}
-          className="w-full rounded-full bg-stone-900 px-5 py-2.5 text-sm font-medium text-white disabled:opacity-50"
+          className="w-full rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-ink-inverse [text-shadow:none] disabled:opacity-50"
         >
           {busy ? "Please wait…" : register ? "Create account" : "Sign in"}
         </button>
@@ -984,14 +1009,14 @@ function AccountForm({
               if (oauthError) setError(oauthError.message);
             })
         }
-        className="w-full rounded-full border border-stone-900/15 px-5 py-2.5 text-sm"
+        className="w-full rounded-full border border-ink/40 px-5 py-2.5 text-sm"
       >
         Continue with Google
       </button>
       <button
         type="button"
         onClick={() => setRegister((value) => !value)}
-        className="w-full text-sm text-stone-600 underline"
+        className="w-full text-sm text-ink-muted underline"
       >
         {register ? "Already have an account? Sign in" : "Create an account"}
       </button>
@@ -1009,17 +1034,14 @@ function Modal({
   children: ReactNode;
 }) {
   return (
-    <div
-      className="fixed inset-0 z-30 flex items-center justify-center bg-stone-950/35 p-4 backdrop-blur-sm"
-      onMouseDown={(e) => {
-        if (e.target === e.currentTarget) onClose();
-      }}
-    >
+    <div className="fixed inset-0 z-30 flex items-center justify-center p-4">
+      {/* The blur is a sibling, not a parent, so the dialog's prism edge still refracts what is behind it. */}
+      <div aria-hidden="true" className="prism-scrim absolute inset-0" onMouseDown={onClose} />
       <section
         role="dialog"
         aria-modal="true"
         aria-labelledby="aura-modal-title"
-        className="w-full max-w-md rounded-3xl border border-white/70 bg-[#f7f5ef] p-5 shadow-2xl sm:p-7"
+        className="prism-tile w-full max-w-md rounded-3xl p-5 sm:p-7"
       >
         <div className="mb-5 flex items-center justify-between gap-4">
           <h2 id="aura-modal-title" className="font-display text-3xl">

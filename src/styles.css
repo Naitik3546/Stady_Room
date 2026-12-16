@@ -167,6 +167,9 @@
   --color-library-muted: var(--library-muted);
   --color-library-border: var(--library-border);
   --color-library-accent: var(--library-accent);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-inverse: var(--ink-inverse);
 }
 
 :root {
@@ -181,6 +184,23 @@
   --library-muted: oklch(0.72 0.013 160);
   --library-border: oklch(0.96 0.006 90 / 0.2);
   --library-accent: oklch(0.8 0.09 160);
+  /* Text over clear glass: light ink with a dark halo by default (dark paintings). */
+  --ink: oklch(0.99 0.005 90);
+  --ink-muted: oklch(0.99 0.005 90 / 0.86);
+  --ink-inverse: oklch(0.18 0.02 60);
+  --ink-halo: 0 1px 2px oklch(0.1 0.02 260 / 0.85), 0 0 12px oklch(0.1 0.02 260 / 0.6);
+  --glass-tint: oklch(0.1 0.02 260 / 0.14);
+  --glass-scrim: oklch(0.1 0.02 260 / 0.5);
+}
+
+/* Bright paintings: dark ink with a white halo. */
+[data-tone="light"] {
+  --ink: oklch(0.17 0.02 60);
+  --ink-muted: oklch(0.17 0.02 60 / 0.86);
+  --ink-inverse: oklch(0.99 0.005 90);
+  --ink-halo: 0 1px 2px oklch(1 0 0 / 0.9), 0 0 12px oklch(1 0 0 / 0.6);
+  --glass-tint: oklch(1 0 0 / 0.14);
+  --glass-scrim: oklch(1 0 0 / 0.5);
 }
 
 @utility text-shadow-glass {
@@ -224,71 +244,100 @@
   backdrop-filter: blur(14px) saturate(1.4);
 }
 
+/* Dashboard shell: clear centre, ink and halo follow the painting's tone (data-tone). */
 .aura-prism-panel {
-  border: 1.5px solid oklch(1 0 0 / 0.75);
-  background: oklch(1 0 0 / 0.04);
-  box-shadow:
-    0 28px 80px -24px oklch(0.08 0.02 260 / 0.48),
-    inset 0 2px 6px oklch(1 0 0 / 0.85),
-    inset 0 -3px 8px oklch(0.1 0.02 260 / 0.18),
-    inset 2px 0 14px oklch(0.84 0.11 205 / 0.14),
-    inset -2px 0 14px oklch(0.84 0.12 300 / 0.12),
-    inset 0 0 20px oklch(0.92 0.1 78 / 0.08);
-  backdrop-filter: blur(2px) saturate(1.04);
-  -webkit-backdrop-filter: blur(2px) saturate(1.04);
+  color: var(--ink);
+  text-shadow: var(--ink-halo);
+  background: var(--glass-tint);
 }
 
+/* Prism Warp glass for every surface inside the card: same recipe as .glass-ring / .glass-rim,
+   scaled by --prism-edge. Clear centre, warped refractive edge, rainbow rim, white specular bevel. */
 .prism-tile {
   position: relative;
   isolation: isolate;
-  border: 1px solid oklch(1 0 0 / 0.75);
   border-radius: 22px;
-  background: oklch(1 0 0 / 0.04);
-  box-shadow:
-    0 12px 30px -20px oklch(0.08 0.02 260 / 0.5),
-    inset 0 2px 6px oklch(1 0 0 / 0.85),
-    inset 0 -3px 8px oklch(0.1 0.02 260 / 0.18),
-    inset 2px 0 12px oklch(0.84 0.11 205 / 0.12),
-    inset -2px 0 12px oklch(0.84 0.12 300 / 0.1);
-  backdrop-filter: blur(2px) saturate(1.03);
-  -webkit-backdrop-filter: blur(2px) saturate(1.03);
+  color: var(--ink);
+  background: linear-gradient(135deg, oklch(1 0 0 / 0.07), transparent 45%, oklch(1 0 0 / 0.04));
+  box-shadow: 0 16px 36px -22px oklch(0.08 0.02 260 / 0.6);
 }
 
 .prism-pill {
+  --prism-edge: 9px;
   border-radius: 9999px;
 }
 
-.prism-tile::before {
+.prism-field {
+  --prism-edge: 6px;
+  border-radius: 14px;
+}
+
+.prism-tile::before,
+.prism-tile::after {
   content: "";
   position: absolute;
   inset: 0;
-  z-index: 1;
-  padding: 3px;
+  /* Below the surface's own content, so the edge refracts the painting and never the text. */
+  z-index: -1;
   border-radius: inherit;
   pointer-events: none;
-  background: conic-gradient(
-    from 135deg,
-    oklch(0.88 0.1 205 / 0.35),
-    oklch(0.8 0.13 245 / 0.3),
-    oklch(0.82 0.13 300 / 0.32),
-    oklch(0.89 0.11 55 / 0.32),
-    oklch(0.92 0.12 78 / 0.36),
-    oklch(0.84 0.14 28 / 0.3),
-    oklch(0.88 0.1 205 / 0.35)
-  );
-  -webkit-mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
   mask:
     linear-gradient(#000 0 0) content-box exclude,
     linear-gradient(#000 0 0);
-  backdrop-filter: url(#prism-warp) saturate(1.4) brightness(1.08);
-  -webkit-backdrop-filter: url(#prism-warp) saturate(1.4) brightness(1.08);
+}
+
+.prism-tile::before {
+  padding: var(--prism-edge, 12px);
+  box-shadow:
+    inset 0 1px 1px oklch(1 0 0 / 0.75),
+    inset 0 -1px 1px oklch(1 0 0 / 0.3),
+    inset 0 0 0 1px oklch(1 0 0 / 0.25),
+    inset 3px 4px 8px -4px oklch(1 0 0 / 0.45),
+    inset -3px -4px 8px -4px oklch(0.1 0.02 260 / 0.45);
+  background: linear-gradient(135deg, oklch(1 0 0 / 0.14), oklch(1 0 0 / 0.02) 45%, oklch(1 0 0 / 0.1));
+  backdrop-filter: blur(6px) saturate(1.4);
+}
+
+/* Chromium only (GlassCard adds .prism-on): the same SVG warp as the card frame. */
+.prism-on .prism-tile::before {
+  backdrop-filter: url(#prism-warp) saturate(1.4) brightness(1.05);
+}
+
+.prism-tile::after {
+  padding: 1.5px;
+  background: conic-gradient(
+    from 210deg,
+    oklch(0.8 0.15 20 / 0.5),
+    oklch(0.9 0.15 80 / 0.5),
+    oklch(0.85 0.15 150 / 0.5),
+    oklch(0.84 0.12 190 / 0.45),
+    oklch(0.8 0.13 230 / 0.5),
+    oklch(0.82 0.14 320 / 0.48),
+    oklch(0.8 0.15 20 / 0.5)
+  );
+  opacity: 0.85;
 }
 
 .prism-tile:hover {
-  background: oklch(1 0 0 / 0.07);
+  background: linear-gradient(135deg, oklch(1 0 0 / 0.12), oklch(1 0 0 / 0.03) 45%, oklch(1 0 0 / 0.08));
+}
+
+.prism-input {
+  position: relative;
+  display: block;
+  border-radius: inherit;
+  background: transparent;
+  color: var(--ink);
+  text-shadow: var(--ink-halo);
+  outline: none;
+}
+.prism-input::placeholder { color: var(--ink-muted); }
+.prism-input:focus-visible { box-shadow: 0 0 0 2px var(--ink); }
+
+/* Behind dialogs: softens the dashboard so the clear dialog glass stays readable. */
+.prism-scrim {
+  background: var(--glass-scrim);
+  backdrop-filter: blur(14px);
 }
 
 /* Hide the browser's own clear button: the search bar has its own. */

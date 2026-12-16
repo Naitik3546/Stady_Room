@@ -58,14 +58,13 @@ describe("Study Room landing and dashboard", () => {
     ).toBeInTheDocument();
   });
 
-  it("enters the dashboard on Start Studying and returns with Overview", async () => {
+  it("enters the dashboard on Start Studying with no floating corner buttons", async () => {
     await setup();
     fireEvent.click(screen.getByRole("button", { name: "Start Studying" }));
     expect(dashboard()).toHaveAttribute("aria-hidden", "false");
     expect(landing()).toHaveAttribute("aria-hidden", "true");
-    fireEvent.click(screen.getByRole("button", { name: "Overview" }));
-    expect(landing()).toHaveAttribute("aria-hidden", "false");
-    expect(dashboard()).toHaveAttribute("aria-hidden", "true");
+    expect(screen.queryByRole("button", { name: "Overview" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Wallpaper controls" })).toBeNull();
   });
 
   it("shows Aura quick actions and saves a note locally when signed out", async () => {
@@ -99,7 +98,6 @@ describe("Study Room landing and dashboard", () => {
     const before = screen.getByTestId("painting-caption").textContent;
     const src = document.querySelector("img")?.getAttribute("src");
     fireEvent.click(screen.getByRole("button", { name: "Start Studying" }));
-    fireEvent.click(screen.getByRole("button", { name: "Overview" }));
     expect(screen.getByTestId("painting-caption").textContent).toBe(before);
     expect(document.querySelector("img")?.getAttribute("src")).toBe(src);
   });

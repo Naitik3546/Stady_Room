@@ -54,7 +54,7 @@ export function GlassCard({ children }: { children: ReactNode }) {
   return (
     <section
       aria-label="Dashboard"
-      className="relative w-full max-w-[min(100%,76rem)] rounded-[clamp(1.25rem,3vw,2.25rem)] shadow-glass-drop lg:h-full lg:min-h-0"
+      className={`${svgGlass ? "prism-on " : ""}relative w-full max-w-[min(100%,76rem)] rounded-[clamp(1.25rem,3vw,2.25rem)] shadow-glass-drop lg:h-full lg:min-h-0`}
     >
       <PrismFilters ref={refs} />
       {/* Border ring: masked to the frame only, center stays clear */}

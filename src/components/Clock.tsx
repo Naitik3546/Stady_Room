@@ -19,17 +19,17 @@ export function Clock() {
     : "--:--";
   return (
     <div className="text-center">
-      <p className="font-sans text-sm uppercase tracking-[0.3em] text-stone-700">
+      <p className="font-sans text-sm uppercase tracking-[0.3em] text-ink-muted">
         {now ? greeting(now.getHours()) : "\u00a0"}
       </p>
       <time
         dateTime={now?.toISOString()}
         aria-live="off"
-        className="block font-display text-[clamp(3rem,12vh,8rem)] font-medium leading-none tabular-nums lining-nums text-stone-950"
+        className="block font-display text-[clamp(3rem,12vh,8rem)] font-medium leading-none tabular-nums lining-nums text-ink"
       >
         {time}
       </time>
-      <p className="mt-1 font-sans text-sm text-stone-700 sm:text-base">
+      <p className="mt-1 font-sans text-sm text-ink-muted sm:text-base">
         {now
           ? now.toLocaleDateString(undefined, {
               weekday: "long",

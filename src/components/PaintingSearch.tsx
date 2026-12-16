@@ -50,7 +50,7 @@ export function PaintingSearch({ onSelect }: { onSelect: (painting: Painting) =>
   };
 
   return (
-    <div className="relative text-stone-950 [text-shadow:0_1px_2px_rgba(255,255,255,.82)]">
+    <div className="relative text-ink">
       <label htmlFor={`${listId}-input`} className="sr-only">
         Search paintings by title, artist, or year
       </label>
@@ -79,7 +79,7 @@ export function PaintingSearch({ onSelect }: { onSelect: (painting: Painting) =>
             if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setOpen(false);
           }}
           placeholder="Search paintings…"
-          className="min-h-11 w-full min-w-0 bg-transparent font-sans text-base text-stone-950 outline-none placeholder:text-stone-800"
+          className="min-h-11 w-full min-w-0 bg-transparent font-sans text-base text-ink outline-hidden placeholder:text-ink-muted"
         />
         {query.length > 0 && (
           <button

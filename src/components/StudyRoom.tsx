@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, Image as ImageIcon, ImageUp, SlidersHorizontal, X } from "lucide-react";
 import { BackgroundPainting } from "./BackgroundPainting";
 import { GlassCard } from "./GlassCard";
 import { DashboardExperience } from "./home/DashboardExperience";
@@ -21,10 +20,6 @@ export function StudyRoom() {
   const [ready, setReady] = useState(false);
   const [entered, setEntered] = useState(false);
   const [interacted, setInteracted] = useState(false);
-  const [controlsOpen, setControlsOpen] = useState(false);
-  const [brightness, setBrightness] = useState(100);
-  const [blur, setBlur] = useState(0);
-  const [overlay, setOverlay] = useState(0);
   const landingHeading = useRef<HTMLHeadingElement>(null);
   const dashHeading = useRef<HTMLHeadingElement>(null);
 
@@ -78,28 +73,11 @@ export function StudyRoom() {
     const currentIndex = painting ? paintings.findIndex((item) => item.url === painting.url) : null;
     showPainting(paintings[pickNext(paintings.length, currentIndex)]!);
   };
-  const uploadWallpaper = (file?: File) => {
-    if (!file || !file.type.startsWith("image/")) return;
-    showPainting({
-      title: file.name.replace(/\.[^.]+$/, ""),
-      artist: "Custom wallpaper",
-      year: "Uploaded image",
-      file: "custom-wallpaper",
-      url: URL.createObjectURL(file),
-    });
-  };
-
   const fade = (i: number) => ({ animationDelay: `${i * 80}ms` });
 
   return (
     <main className="fixed inset-0 h-dvh w-full overflow-hidden font-sans">
-      <BackgroundPainting
-        painting={painting}
-        cached={cached}
-        brightness={brightness}
-        blur={blur}
-        overlay={overlay}
-      />
+      <BackgroundPainting painting={painting} cached={cached} />
 
       <section
         aria-label="Study Room introduction"
@@ -221,13 +199,6 @@ export function StudyRoom() {
             />
           </GlassCard>
         </div>
-        <button
-          type="button"
-          onClick={() => go(false)}
-          className={`pill-frost fixed left-4 top-4 inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-sm text-glass-foreground text-shadow-glass ${focusRing}`}
-        >
-          <ArrowLeft className="size-4" aria-hidden="true" /> Overview
-        </button>
       </div>
 
       {painting && (
@@ -238,92 +209,6 @@ export function StudyRoom() {
           <span className="italic">{painting.title}</span> · {painting.artist} · {painting.year}
         </p>
       )}
-      <div className="fixed right-4 top-4 z-20">
-        <button
-          type="button"
-          onClick={() => setControlsOpen((open) => !open)}
-          aria-expanded={controlsOpen}
-          aria-label="Wallpaper controls"
-          className="flex size-11 items-center justify-center rounded-full border border-white/40 bg-black/25 text-white shadow-lg backdrop-blur-xl transition hover:bg-black/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-        >
-          {controlsOpen ? <X className="size-4" /> : <SlidersHorizontal className="size-4" />}
-        </button>
-        {controlsOpen && (
-          <section
-            aria-label="Wallpaper controls"
-            className="mt-2 w-72 rounded-2xl border border-white/70 bg-white/90 p-4 text-sm text-stone-800 shadow-2xl backdrop-blur-2xl"
-          >
-            <div className="mb-3 flex items-center gap-2 font-medium">
-              <ImageUp className="size-4" /> Artwork & backdrop
-            </div>
-            <div className="grid grid-cols-3 gap-2">
-              <button
-                type="button"
-                onClick={() => stepPainting(-1)}
-                className="rounded-lg border border-stone-900/10 px-2 py-2 hover:bg-stone-100"
-              >
-                Previous
-              </button>
-              <button
-                type="button"
-                onClick={shufflePainting}
-                className="rounded-lg border border-stone-900/10 px-2 py-2 hover:bg-stone-100"
-              >
-                Shuffle
-              </button>
-              <button
-                type="button"
-                onClick={() => stepPainting(1)}
-                className="rounded-lg border border-stone-900/10 px-2 py-2 hover:bg-stone-100"
-              >
-                Next
-              </button>
-            </div>
-            <label className="mt-3 block">
-              Brightness <span className="float-right">{brightness}%</span>
-              <input
-                type="range"
-                min="40"
-                max="140"
-                value={brightness}
-                onChange={(e) => setBrightness(Number(e.target.value))}
-                className="mt-1 w-full accent-stone-700"
-              />
-            </label>
-            <label className="mt-3 block">
-              Blur <span className="float-right">{blur}px</span>
-              <input
-                type="range"
-                min="0"
-                max="12"
-                value={blur}
-                onChange={(e) => setBlur(Number(e.target.value))}
-                className="mt-1 w-full accent-stone-700"
-              />
-            </label>
-            <label className="mt-3 block">
-              Overlay <span className="float-right">{overlay}%</span>
-              <input
-                type="range"
-                min="0"
-                max="60"
-                value={overlay}
-                onChange={(e) => setOverlay(Number(e.target.value))}
-                className="mt-1 w-full accent-stone-700"
-              />
-            </label>
-            <label className="mt-4 flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border border-stone-900/15 hover:bg-stone-100">
-              <ImageIcon className="size-4" /> Upload wallpaper
-              <input
-                type="file"
-                accept="image/*"
-                className="sr-only"
-                onChange={(e) => uploadWallpaper(e.currentTarget.files?.[0])}
-              />
-            </label>
-          </section>
-        )}
-      </div>
     </main>
   );
 }
