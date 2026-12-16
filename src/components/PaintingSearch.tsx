@@ -1,6 +1,7 @@
 import { useId, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { Search, X } from "lucide-react";
 import { searchPaintings } from "../lib/painting-search";
+import { PrismGlass } from "./PrismGlass";
 import type { Painting } from "../data/paintings";
 
 export function PaintingSearch({ onSelect }: { onSelect: (painting: Painting) => void }) {
@@ -54,7 +55,7 @@ export function PaintingSearch({ onSelect }: { onSelect: (painting: Painting) =>
       <label htmlFor={`${listId}-input`} className="sr-only">
         Search paintings by title, artist, or year
       </label>
-      <div className="prism-tile prism-pill flex items-center gap-3 rounded-full px-4 py-1.5">
+      <div className="prism-tile prism-pill flex items-center gap-3 rounded-full px-4 py-1.5"><PrismGlass />
         <Search className="size-4 shrink-0 opacity-90" aria-hidden="true" />
         <input
           id={`${listId}-input`}
