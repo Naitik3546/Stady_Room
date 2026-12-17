@@ -96,6 +96,7 @@ describe("Study Room landing and dashboard", () => {
   it("keeps the same background painting across state changes", async () => {
     await setup();
     const before = screen.getByTestId("painting-caption").textContent;
+    expect(screen.getByTestId("painting-caption")).toHaveTextContent(/^Today's painting/);
     const src = document.querySelector("img")?.getAttribute("src");
     fireEvent.click(screen.getByRole("button", { name: "Start Studying" }));
     expect(screen.getByTestId("painting-caption").textContent).toBe(before);

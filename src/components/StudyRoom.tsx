@@ -92,7 +92,7 @@ export function StudyRoom() {
           aria-hidden="true"
           className="study-edge pointer-events-none absolute inset-y-0 left-[55%] hidden w-px md:block"
         />
-        <div className="study-content relative flex h-full w-full flex-col overflow-y-auto px-6 py-6 md:w-[55%] md:px-12 md:py-8">
+        <div className="study-content relative flex h-full w-full flex-col overflow-y-auto px-6 py-6 max-md:pb-20 md:w-[55%] md:px-12 md:py-8">
           {ready && (
             <>
               <header
@@ -185,7 +185,7 @@ export function StudyRoom() {
         inert={!entered}
         className={`study-dashboard absolute inset-0 h-dvh scroll-smooth overflow-x-hidden overflow-y-auto overscroll-contain transition-[opacity,transform] duration-[850ms] ease-[cubic-bezier(0.22,1,0.36,1)] lg:overflow-hidden ${entered ? "scale-100 opacity-100" : "pointer-events-none scale-95 opacity-0"}`}
       >
-        <div className="flex min-h-full items-start justify-center px-[clamp(.75rem,3vw,2.5rem)] py-[clamp(1rem,3vh,2rem)] lg:h-full lg:min-h-0 lg:items-center lg:py-[clamp(.5rem,1.5vh,1rem)]">
+        <div className="flex min-h-full items-start justify-center px-[clamp(.75rem,3vw,2.5rem)] py-[clamp(1rem,3vh,2rem)] max-lg:pb-20 lg:h-full lg:min-h-0 lg:items-center lg:py-[clamp(.5rem,1.5vh,1rem)]">
           <h1 ref={dashHeading} tabIndex={-1} className="sr-only">
             Study dashboard
           </h1>
@@ -204,8 +204,11 @@ export function StudyRoom() {
       {painting && (
         <p
           data-testid="painting-caption"
-          className="pointer-events-none fixed bottom-3 left-4 max-w-[80vw] text-xs text-white/75 text-shadow-glass"
+          className="pointer-events-none fixed bottom-3 right-4 max-w-[44vw] text-right text-xs text-white/75 text-shadow-glass sm:max-w-[80vw]"
         >
+          <span className="mb-0.5 block text-[10px] uppercase tracking-[0.2em] text-white/60">
+            Today's painting
+          </span>
           <span className="italic">{painting.title}</span> · {painting.artist} · {painting.year}
         </p>
       )}
