@@ -67,11 +67,65 @@ describe("Study Room landing and dashboard", () => {
     expect(screen.queryByRole("button", { name: "Wallpaper controls" })).toBeNull();
   });
 
-  it("shows Aura quick actions and saves a note locally when signed out", async () => {
+  it("shows the Home hero, search, art strip and no quick-action tiles", async () => {
     await setup();
     fireEvent.click(screen.getByRole("button", { name: "Start Studying" }));
-    expect(screen.getByRole("navigation", { name: "Aura navigation" })).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: /Create Note/ }));
+    expect(screen.getByRole("tab", { name: "Home" })).toHaveAttribute("aria-selected", "true");
+    expect(screen.getByTestId("home-greeting")).toHaveTextContent(
+      /^Good (morning|afternoon|evening)$/,
+    );
+    expect(screen.getByTestId("home-clock")).toHaveTextContent(/^\d{2}:\d{2}$/);
+    expect(screen.getByTestId("home-date")).toHaveTextContent(
+      /^[A-Z][a-z]{2} · [A-Z][a-z]{2} \d{1,2}, \d{4}$/,
+    );
+    expect(screen.getByRole("combobox")).toBeInTheDocument();
+    expect(screen.getByText("On art")).toBeInTheDocument();
+    expect(screen.getByText("Today’s painting")).toBeInTheDocument();
+    for (const name of [/Start Call/, /Add Friends/, /Create Note/, /Open Workspace/])
+      expect(screen.queryByRole("button", { name })).toBeNull();
+    expect(screen.queryByTestId("painting-caption")).toBeNull();
+  });
+
+  it("switches tabs by click and arrow keys", async () => {
+    await setup();
+    fireEvent.click(screen.getByRole("button", { name: "Start Studying" }));
+    expect(screen.getAllByRole("tab").map((tab) => tab.textContent)).toEqual([
+      "Home",
+      "Friends",
+      "Spaces",
+      "Workspace",
+    ]);
+    fireEvent.click(screen.getByRole("tab", { name: "Spaces" }));
+    expect(screen.getByRole("heading", { name: "Spaces" })).toBeInTheDocument();
+    expect(screen.queryByTestId("home-clock")).toBeNull();
+    fireEvent.keyDown(screen.getByRole("tab", { name: "Spaces" }), { key: "ArrowRight" });
+    expect(screen.getByRole("tab", { name: "Workspace" })).toHaveAttribute("aria-selected", "true");
+    expect(screen.getByRole("heading", { name: "Your workspace" })).toBeInTheDocument();
+    fireEvent.keyDown(screen.getByRole("tab", { name: "Workspace" }), { key: "ArrowRight" });
+    expect(screen.getByTestId("home-clock")).toBeInTheDocument();
+  });
+
+  it("reaches Add Friends and Start Call from the Friends tab", async () => {
+    await setup();
+    fireEvent.click(screen.getByRole("button", { name: "Start Studying" }));
+    fireEvent.click(screen.getByRole("tab", { name: "Friends" }));
+    expect(screen.getByRole("button", { name: "Start Call" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Add Friends" }));
+    expect(screen.getByRole("dialog", { name: "Find a friend" })).toBeInTheDocument();
+    expect(screen.getByPlaceholderText("@username")).toBeInTheDocument();
+  });
+
+  it("creates a note from the Workspace tab and saves it locally when signed out", async () => {
+    await setup();
+    fireEvent.click(screen.getByRole("button", { name: "Start Studying" }));
+    fireEvent.click(screen.getByRole("tab", { name: "Workspace" }));
+    expect(screen.getByRole("heading", { name: "Create Note" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "student" })).toHaveAttribute("aria-pressed", "true");
+    fireEvent.click(screen.getByRole("button", { name: "business" }));
+    expect(screen.getByRole("button", { name: "business" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
     fireEvent.change(screen.getByPlaceholderText("Note title"), {
       target: { value: "Reading list" },
     });
@@ -93,13 +147,18 @@ describe("Study Room landing and dashboard", () => {
     expect(dashboard()).toHaveAttribute("aria-hidden", "true");
   });
 
-  it("keeps the same background painting across state changes", async () => {
+  it("keeps the same background painting across state changes, with one caption per state", async () => {
     await setup();
-    const before = screen.getByTestId("painting-caption").textContent;
     expect(screen.getByTestId("painting-caption")).toHaveTextContent(/^Today's painting/);
+    const landingCaption = screen.getByTestId("painting-caption").textContent ?? "";
+    const before = screen.getByTestId("dashboard-caption").textContent ?? "";
+    const titleOnly = before.split(" · ")[0] ?? "";
+    expect(titleOnly.length).toBeGreaterThan(0);
+    expect(landingCaption).toContain(titleOnly);
     const src = document.querySelector("img")?.getAttribute("src");
     fireEvent.click(screen.getByRole("button", { name: "Start Studying" }));
-    expect(screen.getByTestId("painting-caption").textContent).toBe(before);
+    expect(screen.getByTestId("dashboard-caption").textContent).toBe(before);
+    expect(screen.queryByTestId("painting-caption")).toBeNull();
     expect(document.querySelector("img")?.getAttribute("src")).toBe(src);
   });
 });

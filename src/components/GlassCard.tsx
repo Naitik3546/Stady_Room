@@ -3,7 +3,8 @@ import { PrismFilters, type PrismRefs } from "./PrismFilters";
 
 const BASE = { r: 46, g: 42, b: 38 };
 
-export function GlassCard({ children }: { children: ReactNode }) {
+/** `fit` sizes the card to its content, capped at the parent's height, and scrolls inside the frame. */
+export function GlassCard({ children, fit = false }: { children: ReactNode; fit?: boolean }) {
   const refs = useRef<PrismRefs | null>(null);
   const [svgGlass, setSvgGlass] = useState(false);
 
@@ -54,7 +55,7 @@ export function GlassCard({ children }: { children: ReactNode }) {
   return (
     <section
       aria-label="Dashboard"
-      className={`${svgGlass ? "prism-on " : ""}relative w-full max-w-[min(100%,76rem)] rounded-[clamp(1.25rem,3vw,2.25rem)] shadow-glass-drop lg:h-full lg:min-h-0`}
+      className={`${svgGlass ? "prism-on " : ""}relative w-full rounded-[clamp(1.25rem,3vw,2.25rem)] shadow-glass-drop ${fit ? "flex max-h-full flex-col" : "max-w-[min(100%,76rem)] lg:h-full lg:min-h-0"}`}
     >
       <PrismFilters ref={refs} />
       {/* Border ring: masked to the frame only, center stays clear */}
@@ -63,7 +64,15 @@ export function GlassCard({ children }: { children: ReactNode }) {
         className={`glass-ring ${svgGlass ? "glass-ring-prism" : "glass-ring-frost"}`}
       />
       <div aria-hidden="true" className="glass-rim" />
-      <div className="relative lg:h-full lg:min-h-0">{children}</div>
+      <div
+        className={
+          fit
+            ? "relative m-(--glass-ring-width) min-h-0 overflow-y-auto rounded-[calc(40px-var(--glass-ring-width))]"
+            : "relative lg:h-full lg:min-h-0"
+        }
+      >
+        {children}
+      </div>
     </section>
   );
 }

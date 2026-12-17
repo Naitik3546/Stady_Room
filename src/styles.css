@@ -444,3 +444,59 @@ input[type="search"]::-webkit-search-decoration {
   .study-panel, .study-edge, .study-dashboard { transition: none !important; }
   .study-fade { animation: none; opacity: 1; }
 }
+
+/* Dashboard shell: white ink with a soft halo straight on the painting; glass surfaces inside
+   a [data-tone] wrapper follow the painting's tone instead. */
+.aura-shell,
+.aura-shell [data-tone] {
+  color: var(--ink);
+  text-shadow: var(--ink-halo);
+}
+.aura-topbar {
+  background: linear-gradient(oklch(0.1 0.02 260 / 0.12), oklch(0.1 0.02 260 / 0.04)), oklch(1 0 0 / 0.12);
+  backdrop-filter: blur(14px) saturate(1.25);
+  border-bottom: 1px solid oklch(1 0 0 / 0.45);
+}
+.aura-bottom-scrim {
+  background: linear-gradient(to top, oklch(0.1 0.02 260 / 0.6), oklch(0.1 0.02 260 / 0.28) 45%, transparent);
+}
+.aura-chip {
+  background: oklch(1 0 0 / 0.16);
+  border: 1px solid oklch(1 0 0 / 0.45);
+}
+.frost-pill,
+.frost-search .prism-pill {
+  border-radius: 9999px;
+  background: linear-gradient(oklch(0.1 0.02 260 / 0.14), oklch(0.1 0.02 260 / 0.14)), oklch(1 0 0 / 0.14);
+  backdrop-filter: blur(14px) saturate(1.3);
+  border: 1px solid oklch(1 0 0 / 0.4);
+  box-shadow: 0 12px 30px -18px oklch(0.08 0.02 260 / 0.7);
+}
+.frost-search .prism-pill::before,
+.frost-search .prism-pill::after { display: none; }
+.hero-clock {
+  font-variant-ligatures: none;
+  text-shadow: 0 2px 4px oklch(0.1 0.02 260 / 0.55), 0 8px 40px oklch(0.1 0.02 260 / 0.5);
+}
+.strip-button {
+  display: inline-flex;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  outline: none;
+  transition: opacity 0.2s, background-color 0.2s;
+}
+.strip-button:hover { background: oklch(1 0 0 / 0.14); }
+.strip-button:focus-visible { box-shadow: 0 0 0 2px var(--ink); }
+@media (hover: hover) {
+  .strip-button { opacity: 0.6; }
+  .strip-button:hover, .strip-button:focus-visible { opacity: 1; }
+}
+.quote-fade { animation: quote-fade 0.9s ease both; }
+@keyframes quote-fade { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .quote-fade { animation: none; }
+}

@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import { BackgroundPainting } from "./BackgroundPainting";
-import { GlassCard } from "./GlassCard";
 import { DashboardExperience } from "./home/DashboardExperience";
 import { paintings, type Painting, pickNext } from "../data/paintings";
 import { selectInitialPainting, scheduleNextPainting } from "../lib/painting-loading";
@@ -183,25 +182,22 @@ export function StudyRoom() {
         data-testid="dashboard"
         aria-hidden={!entered}
         inert={!entered}
-        className={`study-dashboard absolute inset-0 h-dvh scroll-smooth overflow-x-hidden overflow-y-auto overscroll-contain transition-[opacity,transform] duration-[850ms] ease-[cubic-bezier(0.22,1,0.36,1)] lg:overflow-hidden ${entered ? "scale-100 opacity-100" : "pointer-events-none scale-95 opacity-0"}`}
+        className={`study-dashboard absolute inset-0 h-dvh overflow-hidden transition-[opacity,transform] duration-[850ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${entered ? "scale-100 opacity-100" : "pointer-events-none scale-95 opacity-0"}`}
       >
-        <div className="flex min-h-full items-start justify-center px-[clamp(.75rem,3vw,2.5rem)] py-[clamp(1rem,3vh,2rem)] max-lg:pb-20 lg:h-full lg:min-h-0 lg:items-center lg:py-[clamp(.5rem,1.5vh,1rem)]">
-          <h1 ref={dashHeading} tabIndex={-1} className="sr-only">
-            Study dashboard
-          </h1>
-          <GlassCard>
-            <DashboardExperience
-              painting={painting}
-              onSelectPainting={showPainting}
-              onPrevious={() => stepPainting(-1)}
-              onNext={() => stepPainting(1)}
-              onShuffle={shufflePainting}
-            />
-          </GlassCard>
-        </div>
+        <h1 ref={dashHeading} tabIndex={-1} className="sr-only">
+          Study dashboard
+        </h1>
+        <DashboardExperience
+          painting={painting}
+          onSelectPainting={showPainting}
+          onPrevious={() => stepPainting(-1)}
+          onNext={() => stepPainting(1)}
+          onShuffle={shufflePainting}
+        />
       </div>
 
-      {painting && (
+      {/* The dashboard shows its own caption in its bottom strip, so this one is for the landing only. */}
+      {painting && !entered && (
         <p
           data-testid="painting-caption"
           className="pointer-events-none fixed bottom-3 right-4 max-w-[44vw] text-right text-xs text-white/75 text-shadow-glass sm:max-w-[80vw]"
