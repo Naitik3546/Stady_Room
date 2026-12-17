@@ -345,7 +345,7 @@ export function DashboardExperience({
                 </p>
               </section>
               <div className="mx-auto w-full max-w-[min(100%,36rem)] shrink-0">
-                <PaintingSearch onSelect={onSelectPainting} />
+                <PaintingSearch onSelect={onSelectPainting} current={painting} />
               </div>
               <section
                 aria-label="Quick actions"

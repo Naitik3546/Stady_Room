@@ -3,7 +3,15 @@ import { Search, X } from "lucide-react";
 import { searchPaintings } from "../lib/painting-search";
 import type { Painting } from "../data/paintings";
 
-export function PaintingSearch({ onSelect }: { onSelect: (painting: Painting) => void }) {
+export function PaintingSearch({
+  onSelect,
+  current,
+}: {
+  onSelect: (painting: Painting) => void;
+  /** The painting showing right now; shown in the empty field and read to screen readers. */
+  current?: Painting | null;
+}) {
+  const showing = current ? `${current.title} · ${current.artist}, ${current.year}` : null;
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
@@ -64,6 +72,7 @@ export function PaintingSearch({ onSelect }: { onSelect: (painting: Painting) =>
           aria-expanded={expanded}
           aria-controls={expanded ? listId : undefined}
           aria-autocomplete="list"
+          aria-describedby={showing ? `${listId}-current` : undefined}
           aria-activedescendant={
             expanded && results[active] ? `${listId}-opt-${active}` : undefined
           }
@@ -78,8 +87,8 @@ export function PaintingSearch({ onSelect }: { onSelect: (painting: Painting) =>
           onBlur={(event) => {
             if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setOpen(false);
           }}
-          placeholder="Search paintings…"
-          className="min-h-11 w-full min-w-0 bg-transparent font-sans text-base text-ink outline-hidden placeholder:text-ink-muted"
+          placeholder={showing ?? "Search paintings…"}
+          className="min-h-11 w-full min-w-0 truncate bg-transparent placeholder:truncate font-sans text-base text-ink outline-hidden placeholder:text-ink-muted"
         />
         {query.length > 0 && (
           <button
@@ -96,6 +105,12 @@ export function PaintingSearch({ onSelect }: { onSelect: (painting: Painting) =>
           </button>
         )}
       </div>
+
+      {showing && (
+        <span id={`${listId}-current`} className="sr-only">
+          Now showing: {showing}
+        </span>
+      )}
 
       {expanded && (
         <ul
